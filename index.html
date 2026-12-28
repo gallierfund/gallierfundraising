@@ -243,6 +243,12 @@
   .mcard li:last-child{border-bottom:0}
   .mcard li::before{content:"📍";position:absolute;left:0;top:10px;font-size:.85rem}
   .mcard li span{display:block;color:var(--muted);font-size:.86rem}
+  .maplink{display:block;text-decoration:none;color:inherit;position:relative;padding-right:56px;border-radius:8px}
+  .maplink:hover,.maplink:focus-visible{color:#000}
+  .maplink:hover > :first-child,.maplink:hover{text-decoration:underline;text-decoration-color:var(--red);text-underline-offset:3px}
+  .maplink:focus-visible{outline:2px solid var(--red);outline-offset:3px}
+  .map-hint{position:absolute;right:0;top:50%;transform:translateY(-50%);font-style:normal;font-size:.75rem;font-weight:700;color:var(--gold-text);background:#f6ecd0;border-radius:999px;padding:3px 9px;opacity:.85}
+  .maplink:hover .map-hint{opacity:1;background:var(--gold-grad);color:#111}
   .mcard .more{display:block;width:100%;background:var(--cream);border:0;border-top:1px solid var(--line);padding:12px;font:inherit;font-weight:700;color:var(--gold-text);cursor:pointer}
   .mcard .more:hover{background:#f6ecd0}
   .sc-empty{text-align:center;padding:60px 20px;background:#fff;border:1px dashed var(--red);border-radius:var(--radius);color:var(--muted)}
@@ -680,7 +686,7 @@
     <div>
       <span class="eyebrow">SmartCard · Golden Triangle</span>
       <h1>Where your <em>SmartCard</em> saves you money.</h1>
-      <p>The $20 SmartCard is loaded with offers from local favorites across the Golden Triangle. Search by restaurant, city or ZIP code to find participating locations near you.</p>
+      <p>The $20 SmartCard is loaded with offers from local favorites across the Golden Triangle. Search by restaurant, city or ZIP code to find participating locations near you, then tap any address for directions.</p>
       <div class="sc-counts">
         <div><strong id="sc-n-merch">0</strong><span>Merchants</span></div>
         <div><strong id="sc-n-loc">0</strong><span>Locations</span></div>
@@ -825,7 +831,8 @@
         var c=CATS[m.cat];
         html+='<article class="mcard"><div class="mcard-h"><div class="mcard-ic">'+c[0]+'</div><div><h3>'+hi(m.name,q)+'</h3><div class="mcard-sub">'+c[1]+' · '+locs.length+(locs.length===1?' location':' locations')+'</div>'
           +(m.digital?'<span class="badge">Digital offer</span>':'')+(m.areawide?'<span class="badge">Serves entire area</span>':'')+'</div></div><ul>'
-          +list.map(function(l){return '<li>'+hi(l.street,q)+'<span>'+hi(l.city+', '+l.state+' '+l.zip,q)+'</span></li>'}).join('')+'</ul>'
+          +list.map(function(l){var full=l.street+', '+l.city+', '+l.state+' '+l.zip;
+            return '<li><a class="maplink" target="_blank" rel="noopener" href="https://www.google.com/maps/search/?api=1&query='+encodeURIComponent(m.name+', '+full)+'" aria-label="Open '+esc(m.name)+' at '+esc(full)+' in maps (opens in a new tab)">'+hi(l.street,q)+'<span>'+hi(l.city+', '+l.state+' '+l.zip,q)+'</span><em class="map-hint">Map ↗</em></a></li>'}).join('')+'</ul>'
           +(locs.length>LIMIT+1?'<button class="more" data-i="'+idx+'">'+(open?'Show fewer':'Show all '+locs.length+' locations')+'</button>':'')+'</article>';
       });
       grid.innerHTML=html; empty.hidden=shownM>0;
