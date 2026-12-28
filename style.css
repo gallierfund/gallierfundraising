@@ -261,6 +261,8 @@
   .dd-menu a.active{box-shadow:inset 3px 0 0 var(--red)}
   .nofee{position:absolute;top:-18px;right:4%;background:#c8382d;color:#fff;font-family:"Fraunces",serif;font-weight:800;font-size:1.25rem;line-height:1.05;text-align:center;width:118px;height:118px;border-radius:50%;display:grid;place-content:center;transform:rotate(10deg);box-shadow:0 12px 24px rgba(0,0,0,.4);border:3px solid #fff}
   .nofee span{font-family:"DM Sans",sans-serif;font-size:.72rem;font-weight:700}
+  .flyer-link{display:inline-block;margin-top:20px;color:var(--gold);font-weight:700;text-decoration:underline;text-underline-offset:4px}
+  .flyer-link:hover{color:#fff}
   .facts{list-style:none;display:grid;gap:12px;margin-top:6px}
   .facts li{position:relative;padding-left:24px;color:var(--muted)}
   .facts li::before{content:"★";color:var(--gold-text);position:absolute;left:0;top:0}
