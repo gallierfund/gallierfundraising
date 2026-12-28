@@ -9,286 +9,7 @@
 <link rel="stylesheet" href="https://cdn.jsdelivr.net/npm/@fontsource/fraunces@5/800.css">
 <link rel="stylesheet" href="https://cdn.jsdelivr.net/npm/@fontsource/dm-sans@5/400.css">
 <link rel="stylesheet" href="https://cdn.jsdelivr.net/npm/@fontsource/dm-sans@5/700.css">
-<style>
-  :root{
-    --navy:#111111; --navy-2:#1e1a12; --red:#e3a92b; --red-dark:#c98f14;
-    --gold:#f7c948; --gold-text:#94690a; --cream:#fbf7ee; --ink:#151515; --muted:#5e5a50; --line:#ebe1c8;
-    --gold-grad:linear-gradient(180deg,#ffe08a 0%,#f2bb35 45%,#d4961a 100%);
-    --radius:18px;
-  }
-  *{box-sizing:border-box;margin:0;padding:0}
-  html{scroll-behavior:smooth}
-  body{font-family:"DM Sans",system-ui,-apple-system,Segoe UI,sans-serif;color:var(--ink);background:var(--cream);line-height:1.6;font-size:17px}
-  h1,h2,h3{font-family:"Fraunces",Georgia,serif;line-height:1.1;color:var(--navy)}
-  a{color:inherit}
-  .wrap{max-width:1160px;margin:0 auto;padding:0 24px}
-  .btn{display:inline-flex;align-items:center;gap:.5rem;padding:14px 26px;border-radius:999px;font-weight:700;text-decoration:none;transition:transform .15s,background .15s;border:2px solid transparent;cursor:pointer;font-size:1rem;font-family:inherit}
-  .btn:hover{transform:translateY(-2px)}
-  .btn-red{background:var(--gold-grad);color:#111;border-color:#b07d0e;box-shadow:inset 0 1px 0 rgba(255,255,255,.6)}
-  .btn-red:hover{filter:brightness(1.06)}
-  .btn-ghost{border-color:rgba(255,255,255,.55);color:#fff}
-  .btn-ghost:hover{background:rgba(255,255,255,.1)}
-  .eyebrow{display:inline-block;font-size:.8rem;font-weight:700;letter-spacing:.14em;text-transform:uppercase;color:var(--gold-text);margin-bottom:14px}
-
-  /* Top bar + nav */
-  .topbar{background:#0c0c0c;color:#d8d2c2;font-size:.88rem}
-  .topbar .wrap{display:flex;justify-content:space-between;gap:12px;padding-top:8px;padding-bottom:8px;flex-wrap:wrap}
-  .topbar a{text-decoration:none;color:var(--gold);font-weight:700}
-  header.nav{position:sticky;top:0;z-index:50;background:rgba(255,255,255,.96);backdrop-filter:blur(8px);border-bottom:3px solid var(--red)}
-  header.nav .wrap{display:flex;align-items:center;justify-content:space-between;height:88px}
-  .logo img{height:70px;width:auto;display:block}
-  .logo-badge{width:fit-content;background:#fff;border-radius:16px;padding:10px 14px;border:2px solid var(--red)}
-  .logo-badge img{height:90px}
-  .logo{display:flex;align-items:center;gap:12px;text-decoration:none}
-  .logo-mark{width:44px;height:44px;border-radius:12px;background:var(--navy);display:grid;place-items:center;color:var(--gold);font-family:"Fraunces",serif;font-weight:800;font-size:1.5rem}
-  .logo-text{font-family:"Fraunces",serif;font-weight:800;font-size:1.25rem;color:var(--navy);line-height:1}
-  .logo-text small{display:block;font-family:"DM Sans",sans-serif;font-weight:700;font-size:.68rem;letter-spacing:.16em;color:var(--red);text-transform:uppercase;margin-top:4px}
-  nav ul{display:flex;gap:24px;list-style:none;align-items:center}
-  nav a{text-decoration:none;font-weight:700;color:var(--navy);font-size:.95rem}
-  nav a:hover{color:var(--gold-text)}
-  nav .btn{padding:10px 20px;color:#111}
-  .menu-toggle{display:none;background:none;border:0;cursor:pointer;padding:8px}
-  .menu-toggle span{display:block;width:26px;height:3px;background:var(--navy);margin:5px 0;border-radius:3px}
-
-  /* Hero */
-  .hero{background:radial-gradient(900px 480px at 85% -10%,rgba(227,169,43,.28),transparent),radial-gradient(700px 400px at 0% 110%,rgba(227,169,43,.12),transparent),#0c0c0c;color:#fff;position:relative;overflow:hidden}
-  .hero .wrap{display:grid;grid-template-columns:1.15fr .85fr;gap:56px;align-items:center;padding-top:88px;padding-bottom:96px}
-  .hero h1{color:#fff;font-size:clamp(2.5rem,5.4vw,4.2rem);font-weight:800;letter-spacing:-.01em}
-  .hero h1 em{font-style:normal;color:var(--gold)}
-  .hero p.lead{font-size:1.2rem;color:#d8d2c2;margin:22px 0 34px;max-width:560px}
-  .hero .eyebrow{color:var(--gold)}
-  .hero-ctas{display:flex;gap:14px;flex-wrap:wrap}
-  .hero-card{background:var(--cream);color:var(--ink);border-radius:24px;padding:32px;box-shadow:0 30px 60px rgba(0,0,0,.3);transform:rotate(1.5deg);position:relative}
-  .hero-card::before{content:"";position:absolute;inset:-12px 18px auto auto;width:74px;height:74px;border-radius:50%;background:var(--gold);z-index:-1}
-  .hero-card .tag{display:inline-block;background:#111;color:var(--gold);font-weight:700;font-size:.75rem;letter-spacing:.1em;text-transform:uppercase;padding:6px 12px;border-radius:999px}
-  .hero-card h3{font-size:1.7rem;margin:14px 0 10px}
-  .hero-card p{color:var(--muted);margin-bottom:20px}
-  .hero-card ul{list-style:none;display:grid;gap:10px;margin-bottom:24px}
-  .hero-card li{display:flex;gap:10px;align-items:flex-start}
-  .hero-card li::before{content:"✓";color:var(--gold-text);font-weight:800}
-  .snow{position:absolute;inset:0;pointer-events:none;opacity:.35;background-image:radial-gradient(2px 2px at 20% 30%,#fff,transparent),radial-gradient(2px 2px at 70% 20%,#fff,transparent),radial-gradient(1.5px 1.5px at 40% 70%,#fff,transparent),radial-gradient(2px 2px at 90% 60%,#fff,transparent),radial-gradient(1.5px 1.5px at 10% 85%,#fff,transparent),radial-gradient(1.5px 1.5px at 55% 45%,#fff,transparent)}
-
-  /* Stats */
-  .stats{background:var(--gold-grad);border-top:1px solid #b07d0e;border-bottom:1px solid #b07d0e}
-  .stats .wrap{display:grid;grid-template-columns:repeat(4,1fr);gap:20px;padding-top:28px;padding-bottom:28px;text-align:center}
-  .stat strong{display:block;font-family:"Fraunces",serif;font-weight:800;font-size:2rem;color:var(--navy);line-height:1.1}
-  .stat span{font-size:.9rem;font-weight:700;color:var(--navy)}
-
-  section{padding:96px 0}
-  .section-head{max-width:640px;margin-bottom:52px}
-  .section-head h2{font-size:clamp(2rem,3.6vw,2.9rem);font-weight:800}
-  .section-head p{color:var(--muted);margin-top:14px;font-size:1.1rem}
-
-  /* Products */
-  .products-grid{display:grid;grid-template-columns:repeat(3,1fr);gap:24px}
-  .product{background:#fff;border:1px solid var(--line);border-radius:var(--radius);padding:30px;display:flex;flex-direction:column;transition:transform .2s,box-shadow .2s}
-  .product:hover{transform:translateY(-4px);box-shadow:0 18px 40px rgba(20,40,75,.1)}
-  .product .icon{width:56px;height:56px;border-radius:14px;display:grid;place-items:center;font-size:1.7rem;margin-bottom:20px}
-  .product h3{font-size:1.45rem;margin-bottom:8px}
-  .product p{color:var(--muted);flex:1}
-  .product .link{margin-top:20px;font-weight:700;color:var(--gold-text);text-decoration:none}
-  .product .link:hover{text-decoration:underline}
-  .product.featured{grid-column:span 3;display:grid;grid-template-columns:1.2fr 1fr;gap:40px;background:var(--navy);color:#fff;border:2px solid var(--red);padding:44px;align-items:center}
-  .product.featured h3{color:var(--gold);font-size:2.1rem}
-  .product.featured p{color:#d8d2c2;font-size:1.08rem}
-  .product.featured .icon{background:var(--red)}
-  .featured-visual{background:var(--gold-grad);color:#111;border-radius:16px;padding:34px;text-align:center;position:relative;overflow:hidden}
-  .featured-visual .big{font-size:4.5rem;line-height:1}
-  .featured-visual h4{font-family:"Fraunces",serif;font-size:1.6rem;margin:12px 0 6px}
-  .featured-visual h4{color:#111}
-  .featured-visual p{color:#3b2c06 !important;font-size:.95rem !important}
-  .chips{display:flex;flex-wrap:wrap;gap:10px;margin-top:6px}
-  .chip{background:var(--cream);border:1px solid var(--line);border-radius:999px;padding:8px 16px;font-weight:700;font-size:.92rem;color:var(--navy)}
-
-  /* How it works */
-  .how{background:#fff;border-top:1px solid var(--line);border-bottom:1px solid var(--line)}
-  .steps{display:grid;grid-template-columns:repeat(3,1fr);gap:28px;counter-reset:s}
-  .step{position:relative;padding:34px 30px 30px;border-radius:var(--radius);background:var(--cream);border:1px solid var(--line)}
-  .step::before{counter-increment:s;content:counter(s);position:absolute;top:-22px;left:30px;width:46px;height:46px;border-radius:50%;background:var(--gold-grad);color:#111;border:2px solid #111;font-family:"Fraunces",serif;font-weight:800;font-size:1.3rem;display:grid;place-items:center;box-shadow:0 6px 14px rgba(180,130,20,.35)}
-  .step h3{font-size:1.35rem;margin:10px 0 8px}
-  .step p{color:var(--muted)}
-
-  /* Who we serve */
-  .serve-grid{display:grid;grid-template-columns:1fr 1fr;gap:56px;align-items:center}
-  .groups{display:grid;grid-template-columns:1fr 1fr;gap:16px}
-  .group{background:#fff;border:1px solid var(--line);border-radius:14px;padding:22px;display:flex;gap:14px;align-items:center;font-weight:700;color:var(--navy)}
-  .group .e{font-size:1.6rem}
-  .area{background:var(--navy);border:2px solid var(--red);color:#fff;border-radius:24px;padding:40px}
-  .area h3{color:var(--gold);font-size:1.7rem;margin-bottom:12px}
-  .area p{color:#d8d2c2;margin-bottom:22px}
-  .towns{display:flex;flex-wrap:wrap;gap:8px}
-  .towns span{background:rgba(255,255,255,.1);border:1px solid rgba(255,255,255,.2);padding:7px 14px;border-radius:999px;font-size:.9rem;font-weight:700}
-
-  /* Why */
-  .why{background:#111;color:#fff;border-top:3px solid var(--red)}
-  .why .section-head h2{color:#fff}
-  .why .section-head p{color:#cfc8b6}
-  .why .eyebrow{color:var(--gold)}
-  .why-grid{display:grid;grid-template-columns:repeat(3,1fr);gap:24px}
-  .why-item{border-top:3px solid var(--gold);padding-top:22px}
-  .why-item h3{color:var(--gold);font-size:1.4rem;margin-bottom:8px}
-  .why-item p{color:#cfc8b6}
-  .quote{margin-top:64px;background:var(--cream);color:var(--ink);border-radius:24px;padding:44px;display:grid;grid-template-columns:auto 1fr;gap:28px;align-items:center}
-  .quote .mark{font-family:"Fraunces",serif;font-size:6rem;line-height:.6;color:var(--red-dark)}
-  .quote blockquote{font-family:"Fraunces",serif;font-weight:600;font-size:1.45rem;color:var(--navy);line-height:1.35}
-  .quote cite{display:block;margin-top:14px;font-style:normal;font-weight:700;color:var(--muted);font-size:.95rem;font-family:"DM Sans",sans-serif}
-
-  /* Contact */
-  .contact-grid{display:grid;grid-template-columns:.9fr 1.1fr;gap:56px}
-  .contact-info h2{font-size:clamp(2rem,3.6vw,2.9rem);font-weight:800;margin-bottom:16px}
-  .contact-info > p{color:var(--muted);font-size:1.1rem;margin-bottom:30px}
-  .c-item{display:flex;gap:16px;align-items:center;margin-bottom:18px;text-decoration:none}
-  .c-item .ci{width:50px;height:50px;border-radius:14px;background:var(--gold-grad);border:2px solid #111;color:#111;display:grid;place-items:center;font-size:1.3rem;flex-shrink:0}
-  .c-item small{display:block;color:var(--muted);font-size:.8rem;font-weight:700;text-transform:uppercase;letter-spacing:.1em}
-  .c-item strong{color:var(--navy);font-size:1.1rem}
-  form{background:#fff;border:1px solid var(--line);border-radius:24px;padding:36px;box-shadow:0 20px 50px rgba(20,40,75,.08)}
-  .row{display:grid;grid-template-columns:1fr 1fr;gap:16px}
-  label{display:block;font-weight:700;font-size:.9rem;color:var(--navy);margin-bottom:6px}
-  input,select,textarea{width:100%;padding:13px 15px;border:1.5px solid var(--line);border-radius:12px;font:inherit;font-size:1rem;background:var(--cream);margin-bottom:18px;color:var(--ink)}
-  input:focus,select:focus,textarea:focus{outline:none;border-color:var(--red-dark);background:#fff}
-  textarea{min-height:110px;resize:vertical}
-  form .btn{width:100%;justify-content:center}
-  .form-note{font-size:.85rem;color:var(--muted);text-align:center;margin-top:12px}
-
-  footer{background:#0c0c0c;color:#c9c2b0;border-top:3px solid var(--red);padding:56px 0 30px}
-  .foot{display:grid;grid-template-columns:1.4fr 1fr 1fr;gap:40px;padding-bottom:34px;border-bottom:1px solid rgba(255,255,255,.12)}
-  footer .logo-text{color:#fff}
-  footer h4{color:var(--gold);font-size:.85rem;letter-spacing:.14em;text-transform:uppercase;margin-bottom:14px}
-  footer ul{list-style:none;display:grid;gap:8px}
-  footer a{text-decoration:none}
-  footer a:hover{color:var(--gold)}
-  .foot p{margin-top:14px;max-width:340px}
-  .copy{padding-top:24px;font-size:.88rem;display:flex;justify-content:space-between;flex-wrap:wrap;gap:10px}
-
-  /* Pages + MoneyDolly */
-  [hidden]{display:none !important}
-  nav a.active{color:var(--gold-text)}
-  .md-banner{margin-top:24px;display:grid;grid-template-columns:auto 1fr auto;gap:28px;align-items:center;background:#fff;border:2px dashed var(--red);border-radius:var(--radius);padding:30px 36px}
-  .md-banner .icon{width:64px;height:64px;border-radius:16px;background:var(--gold-grad);border:2px solid #111;display:grid;place-items:center;font-size:2rem}
-  .md-banner h3{font-size:1.5rem;margin-bottom:4px}
-  .md-banner p{color:var(--muted)}
-  .new-pill{display:inline-block;background:#111;color:var(--gold);font-size:.7rem;font-weight:700;letter-spacing:.12em;text-transform:uppercase;padding:4px 10px;border-radius:999px;margin-left:8px;vertical-align:middle}
-  .phone-mock{background:#1a1a1a;border:2px solid var(--red);border-radius:34px;padding:14px;max-width:310px;margin:0 auto;box-shadow:0 30px 60px rgba(0,0,0,.45)}
-  .phone-screen{background:var(--cream);border-radius:24px;padding:22px;color:var(--ink)}
-  .phone-screen .ps-top{display:flex;justify-content:space-between;align-items:center;font-size:.78rem;font-weight:700;color:var(--muted);margin-bottom:16px}
-  .phone-screen h4{font-family:"Fraunces",serif;font-size:1.25rem;color:#111;margin-bottom:4px}
-  .phone-screen .sub{font-size:.85rem;color:var(--muted);margin-bottom:16px}
-  .bar{height:12px;background:#eadfc4;border-radius:99px;overflow:hidden;margin:8px 0 6px}
-  .bar span{display:block;height:100%;width:72%;background:var(--gold-grad)}
-  .ps-row{display:flex;justify-content:space-between;font-size:.82rem;font-weight:700}
-  .ps-btns{display:grid;grid-template-columns:1fr 1fr;gap:8px;margin-top:16px}
-  .ps-btns div{text-align:center;padding:10px;border-radius:12px;font-weight:700;font-size:.85rem}
-  .ps-btns .a{background:var(--gold-grad);border:1px solid #b07d0e}
-  .ps-btns .b{background:#111;color:var(--gold)}
-  .ps-board{margin-top:16px;background:#fff;border:1px solid var(--line);border-radius:12px;padding:12px;font-size:.82rem}
-  .ps-board div{display:flex;justify-content:space-between;padding:4px 0}
-  .stats .wrap.stat-note{display:block;text-align:center;font-size:.78rem;color:#3b2c06;padding-bottom:14px;margin-top:-14px}
-  .md-types{display:grid;grid-template-columns:repeat(4,1fr);gap:20px}
-  .md-steps{display:grid;grid-template-columns:repeat(4,1fr);gap:28px;counter-reset:s}
-  .aud-grid{display:grid;grid-template-columns:repeat(3,1fr);gap:24px}
-  .aud{background:#fff;border:1px solid var(--line);border-radius:var(--radius);padding:30px;border-top:5px solid var(--red)}
-  .aud h3{font-size:1.4rem;margin-bottom:14px}
-  .aud ul{list-style:none;display:grid;gap:10px}
-  .aud li{display:flex;gap:10px;color:var(--muted)}
-  .aud li::before{content:"✓";color:var(--gold-text);font-weight:800}
-  .faq{max-width:820px}
-  .faq details{background:#fff;border:1px solid var(--line);border-radius:14px;margin-bottom:12px;padding:0 24px}
-  .faq summary{cursor:pointer;font-weight:700;color:#111;padding:20px 0;list-style:none;display:flex;justify-content:space-between;gap:16px;font-size:1.05rem}
-  .faq summary::after{content:"+";color:var(--gold-text);font-size:1.4rem;line-height:1}
-  .faq details[open] summary::after{content:"–"}
-  .faq details p{color:var(--muted);padding-bottom:20px}
-  .cta-band{background:var(--gold-grad);border-top:1px solid #b07d0e;border-bottom:1px solid #b07d0e;text-align:center;padding:72px 0}
-  .cta-band h2{font-size:clamp(1.9rem,3.4vw,2.7rem);color:#111;font-weight:800}
-  .cta-band p{color:#3b2c06;margin:12px auto 28px;max-width:560px;font-size:1.1rem}
-  .btn-dark{background:#111;color:var(--gold)}
-  .btn-dark:hover{background:#000}
-  .btn-outline-dark{border-color:#111;color:#111}
-  /* SmartCard merchants */
-  .sc-hero{background:radial-gradient(800px 380px at 90% -20%,rgba(227,169,43,.3),transparent),#0c0c0c;color:#fff;padding:72px 0 64px}
-  .sc-hero .wrap{display:grid;grid-template-columns:1.3fr .7fr;gap:48px;align-items:center}
-  .sc-hero h1{color:#fff;font-size:clamp(2.3rem,4.6vw,3.6rem);font-weight:800}
-  .sc-hero h1 em{font-style:normal;color:var(--gold)}
-  .sc-hero p{color:#d8d2c2;font-size:1.15rem;margin:18px 0 28px;max-width:580px}
-  .sc-hero .eyebrow{color:var(--gold)}
-  .sc-card{aspect-ratio:1.586;border-radius:20px;background:var(--gold-grad);border:2px solid #b07d0e;box-shadow:0 30px 60px rgba(0,0,0,.5);padding:26px;display:flex;flex-direction:column;justify-content:space-between;color:#111;transform:rotate(-4deg);max-width:360px;margin:0 auto;width:100%}
-  .sc-card .t{font-family:"Fraunces",serif;font-weight:800;font-size:1.7rem;line-height:1}
-  .sc-card .t small{display:block;font-family:"DM Sans",sans-serif;font-size:.72rem;letter-spacing:.16em;text-transform:uppercase;margin-top:6px}
-  .sc-card .chip-ic{width:46px;height:34px;border-radius:7px;background:linear-gradient(135deg,#fff6d6,#c9961f);border:1px solid #8a640c}
-  .sc-card .row2{display:flex;justify-content:space-between;align-items:flex-end}
-  .sc-card .price{font-family:"Fraunces",serif;font-weight:800;font-size:2.4rem;line-height:1}
-  .sc-counts{display:flex;gap:34px;flex-wrap:wrap}
-  .sc-counts strong{display:block;font-family:"Fraunces",serif;font-size:2rem;color:var(--gold);line-height:1}
-  .sc-counts span{font-size:.85rem;font-weight:700;color:#cfc8b6}
-  .sc-tools{position:sticky;top:88px;z-index:20;background:rgba(251,247,238,.97);backdrop-filter:blur(6px);border-bottom:1px solid var(--line);padding:18px 0}
-  .sc-tools .wrap{display:flex;gap:14px;flex-wrap:wrap;align-items:center}
-  .sc-search{flex:1 1 280px;position:relative}
-  .sc-search input{margin:0;padding-left:44px;background:#fff}
-  .sc-search::before{content:"⌕";position:absolute;left:16px;top:50%;transform:translateY(-52%);font-size:1.3rem;color:var(--muted)}
-  .sc-tools select{width:auto;margin:0;background:#fff;min-width:190px}
-  .sc-cats{display:flex;gap:8px;flex-wrap:wrap;width:100%}
-  .sc-cat{border:1.5px solid var(--line);background:#fff;border-radius:999px;padding:8px 16px;font:inherit;font-weight:700;font-size:.9rem;color:#111;cursor:pointer}
-  .sc-cat:hover{border-color:var(--red)}
-  .sc-cat.on{background:#111;color:var(--gold);border-color:#111}
-  .sc-meta{display:flex;justify-content:space-between;align-items:center;gap:12px;flex-wrap:wrap;margin-bottom:22px;color:var(--muted);font-weight:700}
-  .sc-clear{background:none;border:0;color:var(--gold-text);font:inherit;font-weight:700;cursor:pointer;text-decoration:underline}
-  .sc-grid{display:grid;grid-template-columns:repeat(3,1fr);gap:22px;align-items:start}
-  .mcard{background:#fff;border:1px solid var(--line);border-radius:var(--radius);overflow:hidden}
-  .mcard-h{display:flex;gap:14px;align-items:center;padding:20px 22px;border-bottom:1px solid var(--line)}
-  .mcard-ic{width:46px;height:46px;border-radius:12px;display:grid;place-items:center;font-size:1.35rem;flex-shrink:0;background:#f6ecd0}
-  .mcard h3{font-size:1.2rem;line-height:1.2}
-  .mcard-sub{font-size:.82rem;color:var(--muted);font-weight:700;margin-top:3px}
-  .badge{display:inline-block;font-size:.68rem;font-weight:700;letter-spacing:.08em;text-transform:uppercase;padding:3px 9px;border-radius:999px;background:#111;color:var(--gold);margin:6px 6px 0 0}
-  .mcard ul{list-style:none;padding:8px 22px 14px}
-  .mcard li{padding:10px 0 10px 24px;border-bottom:1px dashed var(--line);position:relative;font-size:.95rem;line-height:1.4}
-  .mcard li:last-child{border-bottom:0}
-  .mcard li::before{content:"📍";position:absolute;left:0;top:10px;font-size:.85rem}
-  .mcard li span{display:block;color:var(--muted);font-size:.86rem}
-  .maplink{display:block;text-decoration:none;color:inherit;position:relative;padding-right:56px;border-radius:8px}
-  .maplink:hover,.maplink:focus-visible{color:#000}
-  .maplink:hover > :first-child,.maplink:hover{text-decoration:underline;text-decoration-color:var(--red);text-underline-offset:3px}
-  .maplink:focus-visible{outline:2px solid var(--red);outline-offset:3px}
-  .map-hint{position:absolute;right:0;top:50%;transform:translateY(-50%);font-style:normal;font-size:.75rem;font-weight:700;color:var(--gold-text);background:#f6ecd0;border-radius:999px;padding:3px 9px;opacity:.85}
-  .maplink:hover .map-hint{opacity:1;background:var(--gold-grad);color:#111}
-  .mcard .more{display:block;width:100%;background:var(--cream);border:0;border-top:1px solid var(--line);padding:12px;font:inherit;font-weight:700;color:var(--gold-text);cursor:pointer}
-  .mcard .more:hover{background:#f6ecd0}
-  .sc-empty{text-align:center;padding:60px 20px;background:#fff;border:1px dashed var(--red);border-radius:var(--radius);color:var(--muted)}
-  .sc-empty strong{display:block;font-family:"Fraunces",serif;font-size:1.5rem;color:#111;margin-bottom:6px}
-  .sc-note{margin-top:30px;font-size:.88rem;color:var(--muted);text-align:center}
-  mark{background:#ffe08a;color:inherit;border-radius:3px;padding:0 2px}
-  @media (max-width:1060px){.sc-tools{top:88px}}
-  @media (max-width:960px){.sc-grid{grid-template-columns:1fr 1fr}.sc-hero .wrap{grid-template-columns:1fr}.sc-card{max-width:300px}}
-  @media (max-width:760px){.sc-grid{grid-template-columns:1fr}.sc-tools select{width:100%}.sc-tools{position:static}}
-  @media (max-width:960px){
-    .md-types,.md-steps,.aud-grid{grid-template-columns:1fr 1fr}
-    .md-steps{gap:40px}
-    .md-banner{grid-template-columns:auto 1fr}
-    .md-banner .btn{grid-column:span 2;justify-self:start}
-  }
-  @media (max-width:960px){
-    .hero .wrap,.serve-grid,.contact-grid,.product.featured{grid-template-columns:1fr}
-    .hero-card{transform:none}
-    .products-grid,.why-grid{grid-template-columns:1fr 1fr}
-    .product.featured{grid-column:span 2}
-    .steps{grid-template-columns:1fr;gap:40px}
-    .stats .wrap{grid-template-columns:1fr 1fr}
-    .foot{grid-template-columns:1fr 1fr}
-  }
-  @media (max-width:1060px){
-    nav ul{display:none;position:absolute;top:88px;left:0;right:0;background:#fff;flex-direction:column;padding:20px 24px 28px;gap:18px;border-bottom:3px solid var(--red);align-items:flex-start;box-shadow:0 20px 30px rgba(0,0,0,.08)}
-    nav ul.open{display:flex}
-    .menu-toggle{display:block}
-  }
-  @media (max-width:760px){
-    .logo img{height:58px}
-    .md-types,.md-steps,.aud-grid,.md-banner{grid-template-columns:1fr !important}
-    .md-banner{padding:30px}
-    section{padding:72px 0}
-    .products-grid,.why-grid,.groups,.row,.foot{grid-template-columns:1fr}
-    .product.featured{grid-column:span 1;padding:30px}
-    .quote{grid-template-columns:1fr;padding:30px}
-    .topbar .hide-sm{display:none}
-  }
-</style>
+<link rel="stylesheet" href="style.css">
 </head>
 <body>
 
@@ -307,8 +28,15 @@
       <ul id="menu">
         <li><a href="#products">Products</a></li>
         <li><a href="#christmas-store">Christmas Store</a></li>
+        <li class="dd" id="dd-sc">
+          <button class="dd-btn" type="button" aria-expanded="false" aria-controls="dd-sc-menu">SmartCard <span class="caret">▼</span></button>
+          <ul class="dd-menu" id="dd-sc-menu">
+            <li><a href="#smartcard-fundraiser" data-page="#smartcard-fundraiser">Raise Money with the SmartCard<small>A $20 card your supporters will love</small></a></li>
+            <li><a href="#smartcard-merchants" data-page="#smartcard-merchants">Participating Locations<small>Search merchants by name, city or ZIP</small></a></li>
+            <li><a href="#smartcard-join" data-page="#smartcard-join">Get Added to the SmartCard<small>For local businesses</small></a></li>
+          </ul>
+        </li>
         <li><a href="#how">How It Works</a></li>
-        <li><a href="#smartcard-merchants" data-nav="sc">SmartCard Merchants</a></li>
         <li><a href="#online-fundraising" data-nav="md">Online Fundraising</a></li>
         <li><a href="#about">About</a></li>
         <li><a href="#contact" class="btn btn-red">Start Your Fundraiser</a></li>
@@ -383,7 +111,8 @@
         <div class="icon" style="background:#f6ecd0">💳</div>
         <h3>SmartCard</h3>
         <p>A $20 discount card packed with deals from local businesses across the Golden Triangle. Supporters save all year long, so it practically sells itself.</p>
-        <a href="#smartcard-merchants" class="link">See participating merchants →</a>
+        <a href="#smartcard-fundraiser" class="link">Raise money with SmartCard →</a>
+        <a href="#smartcard-merchants" class="link" style="margin-top:8px">See participating locations →</a>
       </article>
 
       <article class="product" id="chocolate">
@@ -717,6 +446,7 @@
     <div class="sc-grid" id="sc-grid"></div>
     <div class="sc-empty" id="sc-empty" hidden><strong>No matches found</strong>Try a different name, city or ZIP code, or clear your filters.</div>
     <p class="sc-note">Participating merchants and locations may change. See your SmartCard for current offers and details.</p>
+    <p class="join-cta">Own a local business? <a href="#smartcard-join">Get added to the SmartCard →</a></p>
   </div>
 </section>
 
@@ -732,7 +462,206 @@
 </div>
 
 </main>
-<script type="application/json" id="sc-data">[{"name":"Bill Clark Pest Control","cat":"home","digital":false,"areawide":true,"locs":[{"street":"2975 N 11th St","city":"Beaumont","state":"TX","zip":"77703"}]},{"name":"Chicken Express","cat":"food","digital":false,"areawide":false,"locs":[{"street":"4760 College St","city":"Beaumont","state":"TX","zip":"77707"},{"street":"7290 TX-105","city":"Beaumont","state":"TX","zip":"77713"},{"street":"520 S Main St","city":"Lumberton","state":"TX","zip":"77657"},{"street":"2250 Texas Ave","city":"Bridge City","state":"TX","zip":"77611"},{"street":"2615 Nall St","city":"Port Neches","state":"TX","zip":"77651"}]},{"name":"Church's Chicken","cat":"food","digital":true,"areawide":false,"locs":[{"street":"7525 TX-105","city":"Beaumont","state":"TX","zip":"77713"},{"street":"3095 Calder Ave","city":"Beaumont","state":"TX","zip":"77702"}]},{"name":"Cici's Pizza","cat":"food","digital":false,"areawide":false,"locs":[{"street":"5882 Eastex Fwy","city":"Beaumont","state":"TX","zip":"77708"},{"street":"3100 FM-365 #170","city":"Port Arthur","state":"TX","zip":"77642"}]},{"name":"Collision Solutions","cat":"auto","digital":false,"areawide":false,"locs":[{"street":"1130 S Main St","city":"Lumberton","state":"TX","zip":"77657"},{"street":"1225 Hwy 327","city":"Silsbee","state":"TX","zip":"77656"},{"street":"1240 N MLK Jr Parkway","city":"Beaumont","state":"TX","zip":"77701"}]},{"name":"Colorado Canyon","cat":"food","digital":false,"areawide":false,"locs":[{"street":"6110 Folsom Dr","city":"Beaumont","state":"TX","zip":"77706"}]},{"name":"Crossroads Bowling","cat":"fun","digital":false,"areawide":false,"locs":[{"street":"4370 Dowlen Rd","city":"Beaumont","state":"TX","zip":"77706"}]},{"name":"Dickey's Barbecue Pit","cat":"food","digital":false,"areawide":false,"locs":[{"street":"1629 S Hwy 69","city":"Nederland","state":"TX","zip":"77627"}]},{"name":"Extreme Detail Garage","cat":"auto","digital":false,"areawide":false,"locs":[{"street":"4295 College St","city":"Beaumont","state":"TX","zip":"77707"}]},{"name":"Extreme Detail Handwash","cat":"auto","digital":false,"areawide":false,"locs":[{"street":"5590 College St","city":"Beaumont","state":"TX","zip":"77707"},{"street":"1500 FM-365","city":"Nederland","state":"TX","zip":"77627"},{"street":"2637 Texas Ave Suite E","city":"Bridge City","state":"TX","zip":"77611"}]},{"name":"Firehouse Subs","cat":"food","digital":false,"areawide":false,"locs":[{"street":"301 N LHS Dr Ste. 100","city":"Lumberton","state":"TX","zip":"77657"},{"street":"3297 College St","city":"Beaumont","state":"TX","zip":"77701"},{"street":"4030 Dowlen Rd #8","city":"Beaumont","state":"TX","zip":"77706"},{"street":"2780 FM-365 Ste. A","city":"Port Arthur","state":"TX","zip":"77640"}]},{"name":"Frontier Rodeo Coffee","cat":"food","digital":false,"areawide":false,"locs":[{"street":"133 N LHS Dr","city":"Lumberton","state":"TX","zip":"77657"},{"street":"1511 Hwy 124","city":"Winnie","state":"TX","zip":"77665"}]},{"name":"IHOP","cat":"food","digital":false,"areawide":false,"locs":[{"street":"5875 Eastex Fwy","city":"Beaumont","state":"TX","zip":"77706"},{"street":"8685 Memorial Blvd","city":"Port Arthur","state":"TX","zip":"77640"}]},{"name":"Jersey Mike's","cat":"food","digital":false,"areawide":false,"locs":[{"street":"4255 Dowlen Rd Ste. C","city":"Beaumont","state":"TX","zip":"77706"}]},{"name":"Longhorn Steakhouse","cat":"food","digital":false,"areawide":false,"locs":[{"street":"5920 Eastex Fwy","city":"Beaumont","state":"TX","zip":"77708"}]},{"name":"Main Event","cat":"fun","digital":false,"areawide":false,"locs":[{"street":"5380 Rexora Dr","city":"Beaumont","state":"TX","zip":"77707"}]},{"name":"Marco's Pizza","cat":"food","digital":false,"areawide":false,"locs":[{"street":"414 Dowlen Rd","city":"Beaumont","state":"TX","zip":"77706"},{"street":"43 US-22 #3","city":"Mainville","state":"OH","zip":"45039"},{"street":"1064 OH-28","city":"Milford","state":"OH","zip":"45150"},{"street":"978 Old State Rte 74","city":"Batavia","state":"OH","zip":"45103"},{"street":"4079 E Galbraith Rd","city":"Deer Park","state":"OH","zip":"45236"},{"street":"1264 OH-125","city":"Amelia","state":"OH","zip":"45102"},{"street":"5044 Old Taylor Mill Rd","city":"Taylor Mill","state":"KY","zip":"41015"},{"street":"4004 Edwards Rd","city":"Cincinnati","state":"OH","zip":"45242"},{"street":"1386 Main St","city":"Hamilton","state":"OH","zip":"45013"},{"street":"1248 Columbus Ave Suite 14","city":"Lebanon","state":"OH","zip":"45036"},{"street":"1263-84 Carothers Rd","city":"Newport","state":"KY","zip":"41071"}]},{"name":"Max Bowl","cat":"fun","digital":false,"areawide":false,"locs":[{"street":"3500 Regional Dr","city":"Port Arthur","state":"TX","zip":"77642"}]},{"name":"McDonald's","cat":"food","digital":false,"areawide":false,"locs":[{"street":"765 N Main St","city":"Vidor","state":"TX","zip":"77662"},{"street":"1710 16th St","city":"Orange","state":"TX","zip":"77630"},{"street":"4515 Dowlen Rd","city":"Beaumont","state":"TX","zip":"77706"},{"street":"190 I-10 North","city":"Beaumont","state":"TX","zip":"77702"},{"street":"3728 Nederland","city":"Nederland","state":"TX","zip":"77627"},{"street":"1555 I-10 East","city":"Beaumont","state":"TX","zip":"77701"},{"street":"6380 Phelan Blvd","city":"Beaumont","state":"TX","zip":"77706"},{"street":"1265 S Wheeler","city":"Jasper","state":"TX","zip":"75951"},{"street":"755 Texas Ave","city":"Bridge City","state":"TX","zip":"77611"},{"street":"4500 Twin City Hwy","city":"Groves","state":"TX","zip":"77619"},{"street":"610 Hwy 96 South","city":"Silsbee","state":"TX","zip":"77656"},{"street":"1100 S Magnolia","city":"Woodville","state":"TX","zip":"75979"},{"street":"103 N Main","city":"Lumberton","state":"TX","zip":"77657"},{"street":"2311 Hwy 62","city":"Orange","state":"TX","zip":"77630"},{"street":"3050 Martin Luther King","city":"Beaumont","state":"TX","zip":"77705"},{"street":"2990 Cardinal Dr","city":"Beaumont","state":"TX","zip":"77705"},{"street":"5580 Hwy 105","city":"Beaumont","state":"TX","zip":"77708"},{"street":"8435 Memorial Blvd","city":"Port Arthur","state":"TX","zip":"77640"},{"street":"910 S Major Dr","city":"Beaumont","state":"TX","zip":"77707"}]},{"name":"Papa John's","cat":"food","digital":false,"areawide":false,"locs":[{"street":"209 S Main St","city":"Lumberton","state":"TX","zip":"77657"}]},{"name":"Potbelly","cat":"food","digital":false,"areawide":false,"locs":[{"street":"6456 Phelan Blvd","city":"Beaumont","state":"TX","zip":"77706"}]},{"name":"QDOBA","cat":"food","digital":false,"areawide":false,"locs":[{"street":"6466 Phelan Blvd","city":"Beaumont","state":"TX","zip":"77706"},{"street":"8450 Memorial Dr #300","city":"Port Arthur","state":"TX","zip":"77640"},{"street":"7405 FM 1960 Road E #210","city":"Humble","state":"TX","zip":"77346"}]},{"name":"Salata","cat":"food","digital":false,"areawide":false,"locs":[{"street":"4215 Dowlen Rd Suite B","city":"Beaumont","state":"TX","zip":"77706"}]},{"name":"Sonic","cat":"food","digital":false,"areawide":false,"locs":[{"street":"3110 S MLK Dr","city":"Beaumont","state":"TX","zip":"77705"},{"street":"106 N Main St","city":"Lumberton","state":"TX","zip":"77657"},{"street":"860 Hwy 96 S","city":"Silsbee","state":"TX","zip":"77656"},{"street":"7365 Hwy 105","city":"Beaumont","state":"TX","zip":"77713"},{"street":"1300 S Pine St","city":"Kountze","state":"TX","zip":"77625"},{"street":"11786 Hwy 62 N","city":"Mauriceville","state":"TX","zip":"77632"},{"street":"135 North LHS Dr","city":"Lumberton","state":"TX","zip":"77657"},{"street":"370 Hwy 105 East","city":"Sour Lake","state":"TX","zip":"77659"},{"street":"7360 N Garth","city":"Baytown","state":"TX","zip":"77521"},{"street":"11003 Eagle Dr","city":"Mont Belvieu","state":"TX","zip":"77523"},{"street":"1024 Hwy 124","city":"Winnie","state":"TX","zip":"77665"}]},{"name":"Take 5 Oil Change","cat":"auto","digital":false,"areawide":false,"locs":[{"street":"123 N LHS Dr","city":"Lumberton","state":"TX","zip":"77657"},{"street":"6025 Folsom Dr","city":"Beaumont","state":"TX","zip":"77706"},{"street":"4660 E FM 365 #365","city":"Port Arthur","state":"TX","zip":"77624"}]},{"name":"Tia Juanita's","cat":"food","digital":false,"areawide":false,"locs":[{"street":"322 S Main St","city":"Lumberton","state":"TX","zip":"77657"},{"street":"5555 Calder Ave","city":"Beaumont","state":"TX","zip":"77706"},{"street":"7500 Twin City Hwy","city":"Port Arthur","state":"TX","zip":"77642"}]},{"name":"Tony's BBQ & Steakhouse","cat":"food","digital":false,"areawide":false,"locs":[{"street":"3375 Calder Ave","city":"Beaumont","state":"TX","zip":"77706"},{"street":"5025 Eastex Fwy","city":"Beaumont","state":"TX","zip":"77706"}]},{"name":"Wienerschnitzel","cat":"food","digital":false,"areawide":false,"locs":[{"street":"6050 Folsom Dr","city":"Beaumont","state":"TX","zip":"77706"}]}]</script>
+
+<main id="smartcard-fundraiser-page" hidden>
+<section class="sc-hero">
+  <div class="wrap">
+    <div>
+      <span class="eyebrow">SmartCard Fundraiser</span>
+      <h1>Raise money with the <em>SmartCard.</em></h1>
+      <p>The $20 SmartCard is an easy sell, because it pays for itself. Supporters get buy-one-get-one deals and discounts at local favorites they already visit, and your school or team raises money with every card sold.</p>
+      <div class="hero-ctas">
+        <a href="#contact" class="btn btn-red">Start a SmartCard Fundraiser →</a>
+        <a href="#smartcard-merchants" class="btn btn-ghost">See Participating Locations</a>
+      </div>
+    </div>
+    <div class="sc-card" aria-hidden="true">
+      <div class="row2"><div class="t">SmartCard<small>Golden Triangle</small></div><div class="chip-ic"></div></div>
+      <div class="row2"><div style="font-weight:700;font-size:.85rem">Gallier Fundraising</div><div class="price">$20</div></div>
+    </div>
+  </div>
+</section>
+
+<div class="stats">
+  <div class="wrap">
+    <div class="stat"><strong>$20</strong><span>Per card</span></div>
+    <div class="stat"><strong class="sc-n-merch">28</strong><span>Local merchants</span></div>
+    <div class="stat"><strong class="sc-n-loc">88</strong><span>Locations</span></div>
+    <div class="stat"><strong>48</strong><span>Savings stickers</span></div>
+  </div>
+</div>
+
+<section class="how">
+  <div class="wrap">
+    <div class="section-head">
+      <span class="eyebrow">How It Works</span>
+      <h2>Three simple steps to your goal.</h2>
+    </div>
+    <div class="steps">
+      <div class="step"><h3>Call us</h3><p>Tell us about your group and your goal. We'll help you plan your sale and get your cards to you.</p></div>
+      <div class="step"><h3>Sell the cards</h3><p>Students offer SmartCards to family, friends and neighbors for $20. There's nothing to deliver later and nothing that spoils.</p></div>
+      <div class="step"><h3>Reach your goal</h3><p>Your group raises money on every card sold, and supporters start saving right away. We're a phone call away the whole time.</p></div>
+    </div>
+  </div>
+</section>
+
+<section>
+  <div class="wrap">
+    <div class="section-head">
+      <span class="eyebrow">Why It Sells</span>
+      <h2>Two ways to save, all year long.</h2>
+      <p>Every SmartCard includes both kinds of offers, so supporters get their $20 back fast.</p>
+    </div>
+    <div class="split">
+      <div class="save-type">
+        <div class="mcard-ic">♾️</div>
+        <h3>Unlimited offers</h3>
+        <p>Show the card and save again and again until it expires. Most unlimited offers can be used once per day.</p>
+        <div class="ex"><span>Buy one, get one free</span><span>10% off your check</span></div>
+      </div>
+      <div class="save-type">
+        <div class="mcard-ic">🎟️</div>
+        <h3>Peel-off coupons</h3>
+        <p>One-time coupon stickers the merchant removes from the card when you redeem them.</p>
+        <div class="ex"><span>BOGO pizza</span><span>Free large drink</span><span>$5 off</span></div>
+      </div>
+    </div>
+    <div class="why-grid why-light" style="margin-top:56px">
+      <div class="why-item"><h3>Real value</h3><p>Deals at restaurants, bowling alleys, car washes and more that families already go to.</p></div>
+      <div class="why-item"><h3>Easy to handle</h3><p>A lightweight card with no inventory to store, no orders to sort and nothing to deliver later.</p></div>
+      <div class="why-item"><h3>Keeps it local</h3><p>Every card supports youth activities and local businesses across the Golden Triangle.</p></div>
+    </div>
+  </div>
+</section>
+
+<section class="how">
+  <div class="wrap">
+    <div class="section-head">
+      <span class="eyebrow">On the Card</span>
+      <h2>Savings at local favorites.</h2>
+    </div>
+    <div class="mchips sc-chips"></div>
+    <a href="#smartcard-merchants" class="btn btn-red">See All Participating Locations →</a>
+  </div>
+</section>
+
+<div class="cta-band">
+  <div class="wrap">
+    <h2>Ready to sell SmartCards?</h2>
+    <p>Call us or send a request and we'll help you plan a SmartCard fundraiser for your school or group.</p>
+    <div class="hero-ctas" style="justify-content:center">
+      <a href="#contact" class="btn btn-dark">Start Your Fundraiser →</a>
+      <a href="tel:4097901024" class="btn btn-outline-dark">Call 409-790-1024</a>
+    </div>
+  </div>
+</div>
+</main>
+
+<main id="smartcard-join-page" hidden>
+<section class="sc-hero">
+  <div class="wrap">
+    <div>
+      <span class="eyebrow">For Local Businesses</span>
+      <h1>Get noticed. Give back. <em>Grow your reach.</em></h1>
+      <p>Put your business in the hands of local families by joining the Gallier Fundraising SmartCard. There's <strong style="color:#fff">no participation fee</strong> for your business.</p>
+      <div class="hero-ctas">
+        <a href="#sc-join-form" class="btn btn-red">Save Your Spot →</a>
+        <a href="tel:4097901024" class="btn btn-ghost">Call 409-790-1024</a>
+      </div>
+    </div>
+    <div style="position:relative">
+      <div class="sc-card" aria-hidden="true">
+        <div class="row2"><div class="t">SmartCard<small>Golden Triangle</small></div><div class="chip-ic"></div></div>
+        <div class="row2"><div style="font-weight:700;font-size:.85rem">Gallier Fundraising</div><div class="price">$20</div></div>
+      </div>
+      <div class="nofee">No fee<br><span>for your business!</span></div>
+    </div>
+  </div>
+</section>
+
+<section>
+  <div class="wrap">
+    <div class="section-head">
+      <span class="eyebrow">Your Offer = Free Exposure + Community Impact</span>
+      <h2>A fundraiser that works for your business, too.</h2>
+      <p>The SmartCard raises money for schools, youth sports leagues and other nonprofit groups. Families buy the $20 card through local school fundraisers, then use the offers at participating businesses throughout the area.</p>
+    </div>
+    <div class="why-grid why-light">
+      <div class="why-item"><h3>📣 Free marketing</h3><p>Your offer reaches local families all across the area, at no cost to you.</p></div>
+      <div class="why-item"><h3>🏫 Support schools</h3><p>Help local schools raise money while families save at your business.</p></div>
+      <div class="why-item"><h3>🚪 Bring in customers</h3><p>Give new and returning customers a reason to stop in.</p></div>
+    </div>
+  </div>
+</section>
+
+<section class="how">
+  <div class="wrap split" style="align-items:stretch">
+    <div class="save-type" style="background:var(--gold-grad);border:2px solid #b07d0e;border-top-width:2px">
+      <span class="eyebrow" style="color:#111">A Popular Offer</span>
+      <h3 style="font-size:2.2rem;color:#111;margin:4px 0 6px">Buy One, Get One</h3>
+      <p style="color:#3b2c06;font-weight:700;font-size:1.05rem">(or a percentage discount)</p>
+      <p style="color:#3b2c06;margin-top:14px">You choose the offer that works best for your business. Past savings cards have featured Buy One Get One FREE deals, half-price features, percentage discounts and other exclusive offers.</p>
+    </div>
+    <div class="save-type">
+      <div class="mcard-ic">🎟️</div>
+      <h3>How the card works</h3>
+      <ul class="facts">
+        <li>The SmartCard is a tri-fold card with <strong>48 Savings Stickers</strong>.</li>
+        <li>Each sticker is a Buy One Get One or discount from an area merchant.</li>
+        <li>Cards are printed once a year.</li>
+        <li>Merchants agree to honor their offer through the agreed-upon term.</li>
+      </ul>
+    </div>
+  </div>
+</section>
+
+<section>
+  <div class="wrap">
+    <div class="section-head">
+      <span class="eyebrow">You're in Good Company</span>
+      <h2>Join the businesses already on the card.</h2>
+    </div>
+    <div class="mchips sc-chips"></div>
+  </div>
+</section>
+
+<section id="sc-join-form" style="padding-top:0">
+  <div class="wrap contact-grid">
+    <div class="contact-info">
+      <span class="eyebrow">Ready to Be Featured?</span>
+      <h2>Choose your offer and save your spot.</h2>
+      <p>Send us your details, or call or email us, and we'll save your spots on the SmartCard.</p>
+      <a class="c-item" href="tel:4097901024"><div class="ci">📞</div><div><small>Call us</small><strong>(409) 790-1024</strong></div></a>
+      <a class="c-item" href="mailto:sales@gallierfundraising.com"><div class="ci">✉️</div><div><small>Email</small><strong>sales@gallierfundraising.com</strong></div></a>
+    </div>
+    <form action="mailto:sales@gallierfundraising.com?subject=SmartCard%20Merchant%20Inquiry" method="post" enctype="text/plain">
+      <div class="row">
+        <div><label for="j-biz">Business name</label><input id="j-biz" name="Business" required></div>
+        <div><label for="j-name">Your name</label><input id="j-name" name="Contact" required></div>
+      </div>
+      <div class="row">
+        <div><label for="j-email">Email</label><input id="j-email" type="email" name="Email" required></div>
+        <div><label for="j-phone">Phone</label><input id="j-phone" type="tel" name="Phone"></div>
+      </div>
+      <label for="j-locs">Location(s)</label>
+      <input id="j-locs" name="Locations" placeholder="City or address of each location">
+      <label for="j-type">Offer type</label>
+      <select id="j-type" name="Offer type">
+        <option>Buy One, Get One</option>
+        <option>Percentage discount</option>
+        <option>Half-price feature</option>
+        <option>Something else</option>
+        <option>Not sure yet, help me decide</option>
+      </select>
+      <label for="j-offer">Offer details</label>
+      <textarea id="j-offer" name="Offer details" placeholder="Example: Buy one entrée, get one free"></textarea>
+      <button type="submit" class="btn btn-red">Save My Spot →</button>
+      <p class="form-note">No participation fee. Prefer to talk? Call <a href="tel:4097901024"><strong>(409) 790-1024</strong></a></p>
+    </form>
+  </div>
+</section>
+</main>
+<script type="application/json" id="sc-data">[{"name":"Bill Clark Pest Control","cat":"home","digital":false,"areawide":true,"locs":[{"street":"2975 N 11th St","city":"Beaumont","state":"TX","zip":"77703"}]},{"name":"Chicken Express","cat":"food","digital":false,"areawide":false,"locs":[{"street":"4760 College St","city":"Beaumont","state":"TX","zip":"77707"},{"street":"7290 TX-105","city":"Beaumont","state":"TX","zip":"77713"},{"street":"520 S Main St","city":"Lumberton","state":"TX","zip":"77657"},{"street":"2250 Texas Ave","city":"Bridge City","state":"TX","zip":"77611"},{"street":"2615 Nall St","city":"Port Neches","state":"TX","zip":"77651"}]},{"name":"Church's Chicken","cat":"food","digital":true,"areawide":false,"locs":[{"street":"7525 TX-105","city":"Beaumont","state":"TX","zip":"77713"},{"street":"3095 Calder Ave","city":"Beaumont","state":"TX","zip":"77702"}]},{"name":"Cici's Pizza","cat":"food","digital":false,"areawide":false,"locs":[{"street":"5882 Eastex Fwy","city":"Beaumont","state":"TX","zip":"77708"},{"street":"3100 FM-365 #170","city":"Port Arthur","state":"TX","zip":"77642"}]},{"name":"Collision Solutions","cat":"auto","digital":false,"areawide":false,"locs":[{"street":"1130 S Main St","city":"Lumberton","state":"TX","zip":"77657"},{"street":"1225 Hwy 327","city":"Silsbee","state":"TX","zip":"77656"},{"street":"1240 N MLK Jr Parkway","city":"Beaumont","state":"TX","zip":"77701"}]},{"name":"Colorado Canyon","cat":"food","digital":false,"areawide":false,"locs":[{"street":"6110 Folsom Dr","city":"Beaumont","state":"TX","zip":"77706"}]},{"name":"Crossroads Bowling","cat":"fun","digital":false,"areawide":false,"locs":[{"street":"4370 Dowlen Rd","city":"Beaumont","state":"TX","zip":"77706"}]},{"name":"Dickey's Barbecue Pit","cat":"food","digital":false,"areawide":false,"locs":[{"street":"1629 S Hwy 69","city":"Nederland","state":"TX","zip":"77627"}]},{"name":"Extreme Detail Garage","cat":"auto","digital":false,"areawide":false,"locs":[{"street":"4295 College St","city":"Beaumont","state":"TX","zip":"77707"}]},{"name":"Extreme Detail Handwash","cat":"auto","digital":false,"areawide":false,"locs":[{"street":"5590 College St","city":"Beaumont","state":"TX","zip":"77707"},{"street":"1500 FM-365","city":"Nederland","state":"TX","zip":"77627"},{"street":"2637 Texas Ave Suite E","city":"Bridge City","state":"TX","zip":"77611"}]},{"name":"Firehouse Subs","cat":"food","digital":false,"areawide":false,"locs":[{"street":"301 N LHS Dr Ste. 100","city":"Lumberton","state":"TX","zip":"77657"},{"street":"3297 College St","city":"Beaumont","state":"TX","zip":"77701"},{"street":"4030 Dowlen Rd #8","city":"Beaumont","state":"TX","zip":"77706"},{"street":"2780 FM-365 Ste. A","city":"Port Arthur","state":"TX","zip":"77640"}]},{"name":"Frontier Rodeo Coffee","cat":"food","digital":false,"areawide":false,"locs":[{"street":"133 N LHS Dr","city":"Lumberton","state":"TX","zip":"77657"},{"street":"1511 Hwy 124","city":"Winnie","state":"TX","zip":"77665"}]},{"name":"IHOP","cat":"food","digital":false,"areawide":false,"locs":[{"street":"5875 Eastex Fwy","city":"Beaumont","state":"TX","zip":"77706"},{"street":"8685 Memorial Blvd","city":"Port Arthur","state":"TX","zip":"77640"}]},{"name":"Jersey Mike's","cat":"food","digital":false,"areawide":false,"locs":[{"street":"4255 Dowlen Rd Ste. C","city":"Beaumont","state":"TX","zip":"77706"}]},{"name":"Longhorn Steakhouse","cat":"food","digital":false,"areawide":false,"locs":[{"street":"5920 Eastex Fwy","city":"Beaumont","state":"TX","zip":"77708"}]},{"name":"Main Event","cat":"fun","digital":false,"areawide":false,"locs":[{"street":"5380 Rexora Dr","city":"Beaumont","state":"TX","zip":"77707"}]},{"name":"Marco's Pizza","cat":"food","digital":false,"areawide":false,"locs":[{"street":"414 Dowlen Rd","city":"Beaumont","state":"TX","zip":"77706"},{"street":"43 US-22 #3","city":"Mainville","state":"OH","zip":"45039"},{"street":"1064 OH-28","city":"Milford","state":"OH","zip":"45150"},{"street":"978 Old State Rte 74","city":"Batavia","state":"OH","zip":"45103"},{"street":"4079 E Galbraith Rd","city":"Deer Park","state":"OH","zip":"45236"},{"street":"1264 OH-125","city":"Amelia","state":"OH","zip":"45102"},{"street":"5044 Old Taylor Mill Rd","city":"Taylor Mill","state":"KY","zip":"41015"},{"street":"4004 Edwards Rd","city":"Cincinnati","state":"OH","zip":"45242"},{"street":"1386 Main St","city":"Hamilton","state":"OH","zip":"45013"},{"street":"1248 Columbus Ave Suite 14","city":"Lebanon","state":"OH","zip":"45036"},{"street":"1263-84 Carothers Rd","city":"Newport","state":"KY","zip":"41071"}]},{"name":"Max Bowl","cat":"fun","digital":false,"areawide":false,"locs":[{"street":"3500 Regional Dr","city":"Port Arthur","state":"TX","zip":"77642"}]},{"name":"McDonald's","cat":"food","digital":false,"areawide":false,"locs":[{"street":"765 N Main St","city":"Vidor","state":"TX","zip":"77662"},{"street":"1710 16th St","city":"Orange","state":"TX","zip":"77630"},{"street":"4515 Dowlen Rd","city":"Beaumont","state":"TX","zip":"77706"},{"street":"190 I-10 North","city":"Beaumont","state":"TX","zip":"77702"},{"street":"3728 Nederland","city":"Nederland","state":"TX","zip":"77627"},{"street":"1555 I-10 East","city":"Beaumont","state":"TX","zip":"77701"},{"street":"6380 Phelan Blvd","city":"Beaumont","state":"TX","zip":"77706"},{"street":"1265 S Wheeler","city":"Jasper","state":"TX","zip":"75951"},{"street":"755 Texas Ave","city":"Bridge City","state":"TX","zip":"77611"},{"street":"4500 Twin City Hwy","city":"Groves","state":"TX","zip":"77619"},{"street":"610 Hwy 96 South","city":"Silsbee","state":"TX","zip":"77656"},{"street":"1100 S Magnolia","city":"Woodville","state":"TX","zip":"75979"},{"street":"103 N Main","city":"Lumberton","state":"TX","zip":"77657"},{"street":"2311 Hwy 62","city":"Orange","state":"TX","zip":"77630"},{"street":"3050 Martin Luther King","city":"Beaumont","state":"TX","zip":"77705"},{"street":"2990 Cardinal Dr","city":"Beaumont","state":"TX","zip":"77705"},{"street":"5580 Hwy 105","city":"Beaumont","state":"TX","zip":"77708"},{"street":"8435 Memorial Blvd","city":"Port Arthur","state":"TX","zip":"77640"},{"street":"910 S Major Dr","city":"Beaumont","state":"TX","zip":"77707"}]},{"name":"Papa John's","cat":"food","digital":false,"areawide":false,"locs":[{"street":"209 S Main St","city":"Lumberton","state":"TX","zip":"77657"}]},{"name":"Potbelly","cat":"food","digital":false,"areawide":false,"locs":[{"street":"6456 Phelan Blvd","city":"Beaumont","state":"TX","zip":"77706"}]},{"name":"QDOBA","cat":"food","digital":false,"areawide":false,"locs":[{"street":"6466 Phelan Blvd","city":"Beaumont","state":"TX","zip":"77706"},{"street":"8450 Memorial Dr #300","city":"Port Arthur","state":"TX","zip":"77640"},{"street":"7405 FM 1960 Road E #210","city":"Humble","state":"TX","zip":"77346"}]},{"name":"Salata","cat":"food","digital":false,"areawide":false,"locs":[{"street":"4215 Dowlen Rd Suite B","city":"Beaumont","state":"TX","zip":"77706"}]},{"name":"Sonic","cat":"food","digital":false,"areawide":false,"locs":[{"street":"3110 S MLK Dr","city":"Beaumont","state":"TX","zip":"77705"},{"street":"106 N Main St","city":"Lumberton","state":"TX","zip":"77657"},{"street":"860 Hwy 96 S","city":"Silsbee","state":"TX","zip":"77656"},{"street":"7365 Hwy 105","city":"Beaumont","state":"TX","zip":"77713"},{"street":"1300 S Pine St","city":"Kountze","state":"TX","zip":"77625"},{"street":"11786 Hwy 62 N","city":"Mauriceville","state":"TX","zip":"77632"},{"street":"135 North LHS Dr","city":"Lumberton","state":"TX","zip":"77657"},{"street":"370 Hwy 105 East","city":"Sour Lake","state":"TX","zip":"77659"},{"street":"7360 N Garth","city":"Baytown","state":"TX","zip":"77521"},{"street":"11003 Eagle Dr","city":"Mont Belvieu","state":"TX","zip":"77523"},{"street":"1024 Hwy 124","city":"Winnie","state":"TX","zip":"77665"}]},{"name":"Take 5 Oil Change","cat":"auto","digital":false,"areawide":false,"locs":[{"street":"123 N LHS Dr","city":"Lumberton","state":"TX","zip":"77657"},{"street":"6025 Folsom Dr","city":"Beaumont","state":"TX","zip":"77706"},{"street":"4660 E FM 365 #365","city":"Port Arthur","state":"TX","zip":"77624"}]},{"name":"Tia Juanita's","cat":"food","digital":false,"areawide":false,"locs":[{"street":"322 S Main St","city":"Lumberton","state":"TX","zip":"77657"},{"street":"5555 Calder Ave","city":"Beaumont","state":"TX","zip":"77706"},{"street":"7500 Twin City Hwy","city":"Port Arthur","state":"TX","zip":"77642"},{"street":"1900 E Tyler St","city":"Athens","state":"TX","zip":"75751"},{"street":"2275 TX-87 Unit 15","city":"Crystal Beach","state":"TX","zip":"77650"}]},{"name":"Tony's BBQ & Steakhouse","cat":"food","digital":false,"areawide":false,"locs":[{"street":"3375 Calder Ave","city":"Beaumont","state":"TX","zip":"77706"},{"street":"5025 Eastex Fwy","city":"Beaumont","state":"TX","zip":"77706"}]},{"name":"Wienerschnitzel","cat":"food","digital":false,"areawide":false,"locs":[{"street":"6050 Folsom Dr","city":"Beaumont","state":"TX","zip":"77706"}]}]</script>
 
 <footer>
   <div class="wrap">
@@ -745,8 +674,9 @@
         <h4>Products</h4>
         <ul>
           <li><a href="#christmas-store">Christmas Store</a></li>
-          <li><a href="#smartcard">SmartCard</a></li>
-          <li><a href="#smartcard-merchants">SmartCard Merchants</a></li>
+          <li><a href="#smartcard-fundraiser">SmartCard Fundraiser</a></li>
+          <li><a href="#smartcard-merchants">SmartCard Locations</a></li>
+          <li><a href="#smartcard-join">Get Added to the SmartCard</a></li>
           <li><a href="#chocolate">World's Finest Chocolate</a></li>
           <li><a href="#products">Popcorn &amp; More</a></li>
           <li><a href="#online-fundraising">MoneyDolly Online Fundraising</a></li>
@@ -768,83 +698,6 @@
   </div>
 </footer>
 
-<script>
-  function toggleMenu(btn){
-    var m=document.getElementById('menu');
-    var open=m.classList.toggle('open');
-    btn.setAttribute('aria-expanded',open);
-  }
-  document.querySelectorAll('#menu a').forEach(function(a){
-    a.addEventListener('click',function(){document.getElementById('menu').classList.remove('open')});
-  });
-  document.getElementById('yr').textContent=new Date().getFullYear();
-  var PAGES={'#online-fundraising':{el:'online-fundraising-page',nav:'md',title:'Online Fundraising with MoneyDolly | Gallier Fundraising'},
-             '#smartcard-merchants':{el:'smartcard-page',nav:'sc',title:'SmartCard Merchants & Locations | Gallier Fundraising'}};
-  var homeEl=document.getElementById('top');
-  function route(){
-    var h=location.hash, pg=PAGES[h];
-    homeEl.hidden=!!pg;
-    Object.keys(PAGES).forEach(function(k){document.getElementById(PAGES[k].el).hidden=(k!==h)});
-    document.querySelectorAll('[data-nav]').forEach(function(a){a.classList.toggle('active',!!pg&&a.getAttribute('data-nav')===pg.nav)});
-    document.title=pg?pg.title:'Gallier Fundraising | Fundraising Made Simple for Texas Schools & Groups';
-    if(pg||!h||h==='#top'){window.scrollTo({top:0,behavior:'instant'});return}
-    var el=document.querySelector(h); if(el) setTimeout(function(){el.scrollIntoView({behavior:'smooth'})},10);
-  }
-  window.addEventListener('hashchange',route); route();
-
-  /* SmartCard merchant directory */
-  (function(){
-    var M=JSON.parse(document.getElementById('sc-data').textContent);
-    var CATS={food:['🍔','Food & Dining'],fun:['🎳','Fun & Entertainment'],auto:['🚗','Auto Care'],home:['🏠','Home Services']};
-    var state={q:'',city:'',cat:''}, expanded={}, LIMIT=5;
-    var grid=document.getElementById('sc-grid'), empty=document.getElementById('sc-empty'), count=document.getElementById('sc-count'), clearBtn=document.getElementById('sc-clear');
-    var cities={}, total=0;
-    M.forEach(function(m){m.locs.forEach(function(l){cities[l.city+', '+l.state]=1;total++})});
-    var cityList=Object.keys(cities).sort(function(a,b){var ta=/TX$/.test(a),tb=/TX$/.test(b);return ta!==tb?(ta?-1:1):a.localeCompare(b)});
-    document.getElementById('sc-n-merch').textContent=M.length;
-    document.getElementById('sc-n-loc').textContent=total;
-    document.getElementById('sc-n-city').textContent=cityList.length;
-    var sel=document.getElementById('sc-city');
-    cityList.forEach(function(c){var o=document.createElement('option');o.value=c;o.textContent=c;sel.appendChild(o)});
-    var catWrap=document.getElementById('sc-cats');
-    [['','All']].concat(Object.keys(CATS).map(function(k){return [k,CATS[k][0]+' '+CATS[k][1]]})).forEach(function(c){
-      var b=document.createElement('button');b.className='sc-cat'+(c[0]===''?' on':'');b.type='button';b.textContent=c[1];b.dataset.cat=c[0];
-      b.onclick=function(){state.cat=c[0];catWrap.querySelectorAll('.sc-cat').forEach(function(x){x.classList.toggle('on',x===b)});render()};
-      catWrap.appendChild(b);
-    });
-    function esc(t){return t.replace(/[&<>"']/g,function(c){return {'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'}[c]})}
-    function hi(t,q){t=esc(t);if(!q)return t;var i=t.toLowerCase().indexOf(esc(q).toLowerCase());return i<0?t:t.slice(0,i)+'<mark>'+t.slice(i,i+esc(q).length)+'</mark>'+t.slice(i+esc(q).length)}
-    function render(){
-      var q=state.q.trim().toLowerCase(), shownM=0, shownL=0, html='';
-      M.forEach(function(m,idx){
-        if(state.cat&&m.cat!==state.cat)return;
-        var nameHit=q&&m.name.toLowerCase().indexOf(q)>-1;
-        var locs=m.locs.filter(function(l){
-          if(state.city&&(l.city+', '+l.state)!==state.city)return false;
-          if(!q||nameHit)return true;
-          return (l.street+' '+l.city+' '+l.state+' '+l.zip).toLowerCase().indexOf(q)>-1;
-        });
-        if(!locs.length&&!(m.areawide&&(nameHit||!q)&&!state.city))return;
-        if(!locs.length&&m.areawide)locs=m.locs;
-        shownM++;shownL+=locs.length;
-        var open=expanded[idx]||locs.length<=LIMIT+1, list=open?locs:locs.slice(0,LIMIT);
-        var c=CATS[m.cat];
-        html+='<article class="mcard"><div class="mcard-h"><div class="mcard-ic">'+c[0]+'</div><div><h3>'+hi(m.name,q)+'</h3><div class="mcard-sub">'+c[1]+' · '+locs.length+(locs.length===1?' location':' locations')+'</div>'
-          +(m.digital?'<span class="badge">Digital offer</span>':'')+(m.areawide?'<span class="badge">Serves entire area</span>':'')+'</div></div><ul>'
-          +list.map(function(l){var full=l.street+', '+l.city+', '+l.state+' '+l.zip;
-            return '<li><a class="maplink" target="_blank" rel="noopener" href="https://www.google.com/maps/search/?api=1&query='+encodeURIComponent(m.name+', '+full)+'" aria-label="Open '+esc(m.name)+' at '+esc(full)+' in maps (opens in a new tab)">'+hi(l.street,q)+'<span>'+hi(l.city+', '+l.state+' '+l.zip,q)+'</span><em class="map-hint">Map ↗</em></a></li>'}).join('')+'</ul>'
-          +(locs.length>LIMIT+1?'<button class="more" data-i="'+idx+'">'+(open?'Show fewer':'Show all '+locs.length+' locations')+'</button>':'')+'</article>';
-      });
-      grid.innerHTML=html; empty.hidden=shownM>0;
-      count.textContent=shownM+(shownM===1?' merchant':' merchants')+' · '+shownL+(shownL===1?' location':' locations');
-      clearBtn.hidden=!(state.q||state.city||state.cat);
-    }
-    grid.addEventListener('click',function(e){var b=e.target.closest('.more');if(!b)return;var i=b.dataset.i;expanded[i]=!expanded[i];render()});
-    document.getElementById('sc-q').addEventListener('input',function(e){state.q=e.target.value;render()});
-    sel.addEventListener('change',function(e){state.city=e.target.value;render()});
-    clearBtn.onclick=function(){state={q:'',city:'',cat:''};document.getElementById('sc-q').value='';sel.value='';catWrap.querySelectorAll('.sc-cat').forEach(function(x){x.classList.toggle('on',x.dataset.cat==='')});render()};
-    render();
-  })();
-</script>
+<script src="app.js"></script>
 </body>
 </html>
