@@ -66,13 +66,15 @@ function toggleMenu(btn){
           if(!q||nameHit)return true;
           return (l.street+' '+l.city+' '+l.state+' '+l.zip).toLowerCase().indexOf(q)>-1;
         });
-        if(!locs.length&&!(m.areawide&&(nameHit||!q)&&!state.city))return;
+        if(!locs.length&&!((m.areawide||m.cardOnly)&&(nameHit||!q)&&!state.city))return;
         if(!locs.length&&m.areawide)locs=m.locs;
         shownM++;shownL+=locs.length;
         var open=expanded[idx]||locs.length<=LIMIT+1, list=open?locs:locs.slice(0,LIMIT);
         var c=CATS[m.cat];
-        html+='<article class="mcard"><div class="mcard-h"><div class="mcard-ic">'+c[0]+'</div><div><h3>'+hi(m.name,q)+'</h3><div class="mcard-sub">'+c[1]+' · '+locs.length+(locs.length===1?' location':' locations')+'</div>'
-          +(m.digital?'<span class="badge">Digital offer</span>':'')+(m.areawide?'<span class="badge">Serves entire area</span>':'')+'</div></div><ul>'
+        var icon=m.logo?'<div class="mcard-logo"><img src="'+m.logo+'" alt="'+esc(m.name)+' logo" loading="lazy" onerror="this.parentNode.style.display=\'none\'"></div>':'<div class="mcard-ic">'+c[0]+'</div>';
+        var sub=m.cardOnly?'See card for locations':locs.length+(locs.length===1?' location':' locations');
+        html+='<article class="mcard'+(m.logo?' has-logo':'')+'"><div class="mcard-h">'+icon+'<div><h3>'+hi(m.name,q)+'</h3><div class="mcard-sub">'+c[1]+' · '+sub+'</div>'
+          +(m.digital?'<span class="badge">Digital offer</span>':'')+(m.areawide?'<span class="badge">Serves entire area</span>':'')+'</div></div>'+(m.cardOnly?'<p class="mcard-note">Honored at participating Golden Triangle locations. See your SmartCard for details.</p>':'')+'<ul>'
           +list.map(function(l){var full=l.street+', '+l.city+', '+l.state+' '+l.zip;
             return '<li><a class="maplink" target="_blank" rel="noopener" href="https://www.google.com/maps/search/?api=1&query='+encodeURIComponent(m.name+', '+full)+'" aria-label="Open '+esc(m.name)+' at '+esc(full)+' in maps (opens in a new tab)">'+hi(l.street,q)+'<span>'+hi(l.city+', '+l.state+' '+l.zip,q)+'</span><em class="map-hint">Map ↗</em></a></li>'}).join('')+'</ul>'
           +(locs.length>LIMIT+1?'<button class="more" data-i="'+idx+'">'+(open?'Show fewer':'Show all '+locs.length+' locations')+'</button>':'')+'</article>';
