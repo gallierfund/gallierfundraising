@@ -71,7 +71,7 @@ function toggleMenu(btn){
         shownM++;shownL+=locs.length;
         var open=expanded[idx]||locs.length<=LIMIT+1, list=open?locs:locs.slice(0,LIMIT);
         var c=CATS[m.cat];
-        var icon=m.logo?'<div class="mcard-logo"><img src="'+m.logo+'" alt="'+esc(m.name)+' logo" loading="lazy" onerror="this.parentNode.style.display=\'none\'"></div>':'<div class="mcard-ic">'+c[0]+'</div>';
+        var icon=m.logo?'<div class="mcard-logo'+(m.logoDark?' dark':'')+'"><img src="'+m.logo+'" alt="'+esc(m.name)+' logo" loading="lazy" onerror="this.parentNode.style.display=\'none\'"></div>':'<div class="mcard-ic">'+c[0]+'</div>';
         var sub=m.cardOnly?'See card for locations':locs.length+(locs.length===1?' location':' locations');
         html+='<article class="mcard'+(m.logo?' has-logo':'')+'"><div class="mcard-h">'+icon+'<div><h3>'+hi(m.name,q)+'</h3><div class="mcard-sub">'+c[1]+' · '+sub+'</div>'
           +(m.digital?'<span class="badge">Digital offer</span>':'')+(m.areawide?'<span class="badge">Serves entire area</span>':'')+'</div></div>'+(m.cardOnly?'<p class="mcard-note">Honored at participating Golden Triangle locations. See your SmartCard for details.</p>':'')+'<ul>'
