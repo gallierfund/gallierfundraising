@@ -7,35 +7,16 @@ function toggleMenu(btn){
     a.addEventListener('click',function(){document.getElementById('menu').classList.remove('open')});
   });
   document.getElementById('yr').textContent=new Date().getFullYear();
-  var PAGES={'#online-fundraising':{el:'online-fundraising-page',nav:'md',title:'Online Fundraising with MoneyDolly | Gallier Fundraising'},
-             '#smartcard-merchants':{el:'smartcard-page',nav:'sc',title:'SmartCard Participating Locations | Gallier Fundraising'},
-             '#smartcard-fundraiser':{el:'smartcard-fundraiser-page',nav:'sc',title:'Raise Money with the SmartCard | Gallier Fundraising'},
-             '#smartcard-join':{el:'smartcard-join-page',nav:'sc',title:'Get Added to the SmartCard | Gallier Fundraising'}};
-  var homeEl=document.getElementById('top');
-  function route(){
-    var h=location.hash, pg=PAGES[h];
-    homeEl.hidden=!!pg;
-    Object.keys(PAGES).forEach(function(k){document.getElementById(PAGES[k].el).hidden=(k!==h)});
-    document.querySelectorAll('[data-nav]').forEach(function(a){a.classList.toggle('active',!!pg&&a.getAttribute('data-nav')===pg.nav)});
-    document.getElementById('dd-sc').classList.toggle('active',!!pg&&pg.nav==='sc');
-    document.querySelectorAll('.dd-menu a').forEach(function(a){a.classList.toggle('active',a.getAttribute('data-page')===h)});
-    closeDD();
-    document.title=pg?pg.title:'Gallier Fundraising | School Fundraisers in Beaumont & Southeast Texas';
-    var DESCS={"#online-fundraising": "Raise money online with MoneyDolly through Gallier Fundraising. Every student gets a personal fundraising page; supporters donate or shop from anywhere. Local setup help in Beaumont, TX.", "#smartcard-merchants": "Find every SmartCard merchant and location across the Golden Triangle. Search by restaurant, city or ZIP code and get directions.", "#smartcard-fundraiser": "Raise money with the $20 Golden Triangle SmartCard, with savings at local favorites. Easy to sell, nothing to deliver. Call Gallier Fundraising in Beaumont, TX.", "#smartcard-join": "Put your business on the Gallier Fundraising SmartCard. No participation fee: free marketing to local families while supporting schools across the Golden Triangle."};
-    var md=document.querySelector('meta[name="description"]'); if(!md.dataset.home)md.dataset.home=md.content; md.content=(pg&&DESCS[h])||md.dataset.home;
-    if(pg||!h||h==='#top'){window.scrollTo({top:0,behavior:'instant'});return}
-    var el=document.querySelector(h); if(el) setTimeout(function(){el.scrollIntoView({behavior:'smooth'})},10);
-  }
+  (function(){var map={'#online-fundraising':'online-fundraising.html','#smartcard-merchants':'smartcard-locations.html','#smartcard-fundraiser':'smartcard-fundraiser.html','#smartcard-join':'smartcard-get-added.html'};var t=map[location.hash];if(t)location.replace(t)})();
   var dd=document.getElementById('dd-sc'), ddBtn=dd.querySelector('.dd-btn');
   function closeDD(){dd.classList.remove('open');ddBtn.setAttribute('aria-expanded','false');if(document.activeElement&&dd.contains(document.activeElement))document.activeElement.blur()}
   ddBtn.addEventListener('click',function(e){e.stopPropagation();var o=dd.classList.toggle('open');ddBtn.setAttribute('aria-expanded',o)});
   document.addEventListener('click',function(e){if(!dd.contains(e.target))dd.classList.remove('open')});
   document.addEventListener('keydown',function(e){if(e.key==='Escape')closeDD()});
-  window.addEventListener('hashchange',route); route();
 
   /* SmartCard merchant directory */
   (function(){
-    var M=JSON.parse(document.getElementById('sc-data').textContent);
+    var M=window.SC_DATA; if(!M||!document.getElementById('sc-grid'))return;
     var CATS={food:['🍔','Food & Dining'],fun:['🎳','Fun & Entertainment'],auto:['🚗','Auto Care'],home:['🏠','Home Services']};
     var state={q:'',city:'',cat:''}, expanded={}, LIMIT=5;
     var grid=document.getElementById('sc-grid'), empty=document.getElementById('sc-empty'), count=document.getElementById('sc-count'), clearBtn=document.getElementById('sc-clear');
