@@ -20,7 +20,9 @@ function toggleMenu(btn){
     document.getElementById('dd-sc').classList.toggle('active',!!pg&&pg.nav==='sc');
     document.querySelectorAll('.dd-menu a').forEach(function(a){a.classList.toggle('active',a.getAttribute('data-page')===h)});
     closeDD();
-    document.title=pg?pg.title:'Gallier Fundraising | Fundraising Made Simple for Texas Schools & Groups';
+    document.title=pg?pg.title:'Gallier Fundraising | School Fundraisers in Beaumont & Southeast Texas';
+    var DESCS={"#online-fundraising": "Raise money online with MoneyDolly through Gallier Fundraising. Every student gets a personal fundraising page; supporters donate or shop from anywhere. Local setup help in Beaumont, TX.", "#smartcard-merchants": "Find every SmartCard merchant and location across the Golden Triangle. Search by restaurant, city or ZIP code and get directions.", "#smartcard-fundraiser": "Raise money with the $20 Golden Triangle SmartCard, with savings at local favorites. Easy to sell, nothing to deliver. Call Gallier Fundraising in Beaumont, TX.", "#smartcard-join": "Put your business on the Gallier Fundraising SmartCard. No participation fee: free marketing to local families while supporting schools across the Golden Triangle."};
+    var md=document.querySelector('meta[name="description"]'); if(!md.dataset.home)md.dataset.home=md.content; md.content=(pg&&DESCS[h])||md.dataset.home;
     if(pg||!h||h==='#top'){window.scrollTo({top:0,behavior:'instant'});return}
     var el=document.querySelector(h); if(el) setTimeout(function(){el.scrollIntoView({behavior:'smooth'})},10);
   }
