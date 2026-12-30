@@ -1,0 +1,184 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>SmartCard Participating Locations | Gallier Fundraising</title>
+<meta name="description" content="Find every SmartCard merchant and location across the Golden Triangle. Search by restaurant, city or ZIP code and get directions.">
+<meta name="theme-color" content="#111111">
+<meta name="robots" content="index, follow">
+<meta property="og:type" content="website">
+<meta property="og:site_name" content="Gallier Fundraising">
+<meta property="og:title" content="SmartCard Participating Locations | Gallier Fundraising">
+<meta property="og:description" content="Find every SmartCard merchant and location across the Golden Triangle. Search by restaurant, city or ZIP code and get directions.">
+<meta property="og:image" content="https://gallierfund.github.io/gallierfundraising/logo.png">
+<meta property="og:locale" content="en_US">
+<meta name="twitter:card" content="summary">
+<link rel="icon" href="favicon.svg" type="image/svg+xml">
+<link rel="preconnect" href="https://cdn.jsdelivr.net" crossorigin>
+<link rel="stylesheet" href="https://cdn.jsdelivr.net/npm/@fontsource/fraunces@5/600.css">
+<link rel="stylesheet" href="https://cdn.jsdelivr.net/npm/@fontsource/fraunces@5/800.css">
+<link rel="stylesheet" href="https://cdn.jsdelivr.net/npm/@fontsource/dm-sans@5/400.css">
+<link rel="stylesheet" href="https://cdn.jsdelivr.net/npm/@fontsource/dm-sans@5/700.css">
+<link rel="stylesheet" href="style.css">
+</head>
+<body>
+
+<div class="topbar">
+  <div class="wrap">
+    <span class="hide-sm">Locally owned &amp; operated in Beaumont, Texas since 1995</span>
+    <span>Questions? Call <a href="tel:4097901024">409-790-1024</a></span>
+  </div>
+</div>
+
+<header class="nav">
+  <div class="wrap">
+    <a href="index.html" class="logo" aria-label="Gallier Fundraising home"><img src="logo.png" alt="Gallier Fundraising, Est. 1995" width="520" height="347"></a>
+    <nav>
+      <button class="menu-toggle" aria-label="Open menu" aria-expanded="false" onclick="toggleMenu(this)"><span></span><span></span><span></span></button>
+      <ul id="menu">
+        <li><a href="index.html#products">Products</a></li>
+        <li><a href="index.html#christmas-store">Christmas Store</a></li>
+        <li class="dd active" id="dd-sc">
+          <button class="dd-btn" type="button" aria-expanded="false" aria-controls="dd-sc-menu">SmartCard <span class="caret">▼</span></button>
+          <ul class="dd-menu" id="dd-sc-menu">
+            <li><a href="smartcard-fundraiser.html">Raise Money with the SmartCard<small>A $20 card your supporters will love</small></a></li>
+            <li><a href="smartcard-locations.html" class="active" aria-current="page">Participating Locations<small>Search merchants by name, city or ZIP</small></a></li>
+            <li><a href="smartcard-get-added.html">Get Added to the SmartCard<small>For local businesses</small></a></li>
+          </ul>
+        </li>
+        <li><a href="index.html#how">How It Works</a></li>
+        <li><a href="online-fundraising.html" data-nav="md">Online Fundraising</a></li>
+        <li><a href="index.html#about">About</a></li>
+        <li><a href="index.html#contact" class="btn btn-red">Start Your Fundraiser</a></li>
+      </ul>
+    </nav>
+  </div>
+</header>
+
+<main id="smartcard-page">
+
+<section class="sc-hero">
+  <div class="wrap">
+    <div>
+      <span class="eyebrow">SmartCard · Golden Triangle</span>
+      <h1>Where your <em>SmartCard</em> saves you money.</h1>
+      <p>The $20 SmartCard is loaded with offers from local favorites across the Golden Triangle. Search by restaurant, city or ZIP code to find participating locations near you, then tap any address for directions.</p>
+      <div class="sc-counts">
+        <div><strong id="sc-n-merch">30</strong><span>Merchants</span></div>
+        <div><strong id="sc-n-loc">99</strong><span>Locations</span></div>
+        <div><strong id="sc-n-city">37</strong><span>Cities</span></div>
+      </div>
+    </div>
+    <div class="sc-card" aria-hidden="true">
+      <div class="row2"><div class="t">SmartCard<small>Golden Triangle</small></div><div class="chip-ic"></div></div>
+      <div class="row2"><div style="font-weight:700;font-size:.85rem">Gallier Fundraising</div><div class="price">$20</div></div>
+    </div>
+  </div>
+</section>
+
+<div class="sc-tools">
+  <div class="wrap">
+    <label class="sc-search" for="sc-q" style="margin:0"><span style="position:absolute;left:-9999px">Search merchants</span>
+      <input id="sc-q" type="search" placeholder="Search merchant, street, city or ZIP" autocomplete="off">
+    </label>
+    <label for="sc-city" style="position:absolute;left:-9999px">City</label>
+    <select id="sc-city"><option value="">All cities</option></select>
+    <div class="sc-cats" id="sc-cats" role="group" aria-label="Filter by category"></div>
+  </div>
+</div>
+
+<section style="padding-top:40px">
+  <div class="wrap">
+    <div class="sc-meta"><span id="sc-count">30 merchants · 99 locations</span><button class="sc-clear" id="sc-clear" hidden>Clear filters</button></div>
+    <div class="sc-grid" id="sc-grid">
+<article class="mcard has-logo"><div class="mcard-h"><div class="mcard-logo"><img src="bill-clark.png" alt="Bill Clark Pest Control logo" loading="lazy"></div><div><h3>Bill Clark Pest Control</h3><div class="mcard-sub">Home Services · 1 location</div><span class="badge">Serves entire area</span></div></div><ul><li>2975 N 11th St<span>Beaumont, TX 77703</span></li></ul></article>
+<article class="mcard has-logo"><div class="mcard-h"><div class="mcard-logo"><img src="chicken-express.png" alt="Chicken Express logo" loading="lazy"></div><div><h3>Chicken Express</h3><div class="mcard-sub">Food & Dining · 5 locations</div></div></div><ul><li>4760 College St<span>Beaumont, TX 77707</span></li><li>7290 TX-105<span>Beaumont, TX 77713</span></li><li>2250 Texas Ave<span>Bridge City, TX 77611</span></li><li>520 S Main St<span>Lumberton, TX 77657</span></li><li>2615 Nall St<span>Port Neches, TX 77651</span></li></ul></article>
+<article class="mcard"><div class="mcard-h"><div class="mcard-ic">🍔</div><div><h3>Church&#x27;s Chicken</h3><div class="mcard-sub">Food & Dining · 2 locations</div><span class="badge">Digital offer</span></div></div><ul><li>3095 Calder Ave<span>Beaumont, TX 77702</span></li><li>7525 TX-105<span>Beaumont, TX 77713</span></li></ul></article>
+<article class="mcard has-logo"><div class="mcard-h"><div class="mcard-logo"><img src="cicis-pizza.png" alt="Cici&#x27;s Pizza logo" loading="lazy"></div><div><h3>Cici&#x27;s Pizza</h3><div class="mcard-sub">Food & Dining · 2 locations</div></div></div><ul><li>5882 Eastex Fwy<span>Beaumont, TX 77708</span></li><li>3100 FM-365 #170<span>Port Arthur, TX 77642</span></li></ul></article>
+<article class="mcard has-logo"><div class="mcard-h"><div class="mcard-logo"><img src="collision-solutions.png" alt="Collision Solutions logo" loading="lazy"></div><div><h3>Collision Solutions</h3><div class="mcard-sub">Auto Care · 3 locations</div></div></div><ul><li>1240 N MLK Jr Parkway<span>Beaumont, TX 77701</span></li><li>1130 S Main St<span>Lumberton, TX 77657</span></li><li>1225 Hwy 327<span>Silsbee, TX 77656</span></li></ul></article>
+<article class="mcard has-logo"><div class="mcard-h"><div class="mcard-logo"><img src="colorado-canyon.png" alt="Colorado Canyon logo" loading="lazy"></div><div><h3>Colorado Canyon</h3><div class="mcard-sub">Fun & Entertainment · 1 location</div></div></div><ul><li>6110 Folsom Dr<span>Beaumont, TX 77706</span></li></ul></article>
+<article class="mcard has-logo"><div class="mcard-h"><div class="mcard-logo"><img src="crossroads.png" alt="Crossroads Bowling logo" loading="lazy"></div><div><h3>Crossroads Bowling</h3><div class="mcard-sub">Fun & Entertainment · 1 location</div></div></div><ul><li>4370 Dowlen Rd<span>Beaumont, TX 77706</span></li></ul></article>
+<article class="mcard has-logo"><div class="mcard-h"><div class="mcard-logo"><img src="dickeys.png" alt="Dickey&#x27;s Barbecue Pit logo" loading="lazy"></div><div><h3>Dickey&#x27;s Barbecue Pit</h3><div class="mcard-sub">Food & Dining · 1 location</div></div></div><ul><li>1629 S Hwy 69<span>Nederland, TX 77627</span></li></ul></article>
+<article class="mcard has-logo"><div class="mcard-h"><div class="mcard-logo"><img src="extreme-detail-garage.png" alt="Extreme Detail Garage logo" loading="lazy"></div><div><h3>Extreme Detail Garage</h3><div class="mcard-sub">Auto Care · 1 location</div></div></div><ul><li>4295 College St<span>Beaumont, TX 77707</span></li></ul></article>
+<article class="mcard"><div class="mcard-h"><div class="mcard-ic">🚗</div><div><h3>Extreme Detail Handwash</h3><div class="mcard-sub">Auto Care · 3 locations</div></div></div><ul><li>5590 College St<span>Beaumont, TX 77707</span></li><li>2637 Texas Ave Suite E<span>Bridge City, TX 77611</span></li><li>1500 FM-365<span>Nederland, TX 77627</span></li></ul></article>
+<article class="mcard has-logo"><div class="mcard-h"><div class="mcard-logo"><img src="firehouse-subs.png" alt="Firehouse Subs logo" loading="lazy"></div><div><h3>Firehouse Subs</h3><div class="mcard-sub">Food & Dining · 4 locations</div></div></div><ul><li>3297 College St<span>Beaumont, TX 77701</span></li><li>4030 Dowlen Rd #8<span>Beaumont, TX 77706</span></li><li>301 N LHS Dr Ste. 100<span>Lumberton, TX 77657</span></li><li>2780 FM-365 Ste. A<span>Port Arthur, TX 77640</span></li></ul></article>
+<article class="mcard has-logo"><div class="mcard-h"><div class="mcard-logo"><img src="frontier-rodeo-coffee.png" alt="Frontier Rodeo Coffee logo" loading="lazy"></div><div><h3>Frontier Rodeo Coffee</h3><div class="mcard-sub">Food & Dining · 2 locations</div></div></div><ul><li>133 N LHS Dr<span>Lumberton, TX 77657</span></li><li>1511 Hwy 124<span>Winnie, TX 77665</span></li></ul></article>
+<article class="mcard has-logo"><div class="mcard-h"><div class="mcard-logo"><img src="guardtech.png" alt="GuardTech Pest Management logo" loading="lazy"></div><div><h3>GuardTech Pest Management</h3><div class="mcard-sub">Home Services · 1 location</div><span class="badge">Serves entire area</span></div></div><ul><li>6550 Concord Rd<span>Beaumont, TX 77708</span></li></ul></article>
+<article class="mcard has-logo"><div class="mcard-h"><div class="mcard-logo"><img src="ihop.png" alt="IHOP logo" loading="lazy"></div><div><h3>IHOP</h3><div class="mcard-sub">Food & Dining · 2 locations</div></div></div><ul><li>5875 Eastex Fwy<span>Beaumont, TX 77706</span></li><li>8685 Memorial Blvd<span>Port Arthur, TX 77640</span></li></ul></article>
+<article class="mcard has-logo"><div class="mcard-h"><div class="mcard-logo"><img src="jersey-mikes.png" alt="Jersey Mike&#x27;s logo" loading="lazy"></div><div><h3>Jersey Mike&#x27;s</h3><div class="mcard-sub">Food & Dining · 1 location</div></div></div><ul><li>4255 Dowlen Rd Ste. C<span>Beaumont, TX 77706</span></li></ul></article>
+<article class="mcard has-logo"><div class="mcard-h"><div class="mcard-logo"><img src="longhorn.png" alt="LongHorn Steakhouse logo" loading="lazy"></div><div><h3>LongHorn Steakhouse</h3><div class="mcard-sub">Food & Dining · 1 location</div></div></div><ul><li>5920 Eastex Fwy<span>Beaumont, TX 77708</span></li></ul></article>
+<article class="mcard has-logo"><div class="mcard-h"><div class="mcard-logo"><img src="main-event.png" alt="Main Event logo" loading="lazy"></div><div><h3>Main Event</h3><div class="mcard-sub">Fun & Entertainment · 1 location</div></div></div><ul><li>5380 Rexora Dr<span>Beaumont, TX 77707</span></li></ul></article>
+<article class="mcard has-logo"><div class="mcard-h"><div class="mcard-logo"><img src="marcos-pizza.png" alt="Marco&#x27;s Pizza logo" loading="lazy"></div><div><h3>Marco&#x27;s Pizza</h3><div class="mcard-sub">Food & Dining · 11 locations</div></div></div><ul><li>1264 OH-125<span>Amelia, OH 45102</span></li><li>978 Old State Rte 74<span>Batavia, OH 45103</span></li><li>414 Dowlen Rd<span>Beaumont, TX 77706</span></li><li>4004 Edwards Rd<span>Cincinnati, OH 45242</span></li><li>4079 E Galbraith Rd<span>Deer Park, OH 45236</span></li><li>1386 Main St<span>Hamilton, OH 45013</span></li><li>1248 Columbus Ave Suite 14<span>Lebanon, OH 45036</span></li><li>43 US-22 #3<span>Mainville, OH 45039</span></li><li>1064 OH-28<span>Milford, OH 45150</span></li><li>1263-84 Carothers Rd<span>Newport, KY 41071</span></li><li>5044 Old Taylor Mill Rd<span>Taylor Mill, KY 41015</span></li></ul></article>
+<article class="mcard"><div class="mcard-h"><div class="mcard-ic">🎳</div><div><h3>Max Bowl</h3><div class="mcard-sub">Fun & Entertainment · 1 location</div></div></div><ul><li>3500 Regional Dr<span>Port Arthur, TX 77642</span></li></ul></article>
+<article class="mcard has-logo"><div class="mcard-h"><div class="mcard-logo"><img src="mcdonalds.png" alt="McDonald&#x27;s logo" loading="lazy"></div><div><h3>McDonald&#x27;s</h3><div class="mcard-sub">Food & Dining · 19 locations</div></div></div><ul><li>1555 I-10 East<span>Beaumont, TX 77701</span></li><li>190 I-10 North<span>Beaumont, TX 77702</span></li><li>2990 Cardinal Dr<span>Beaumont, TX 77705</span></li><li>3050 Martin Luther King<span>Beaumont, TX 77705</span></li><li>4515 Dowlen Rd<span>Beaumont, TX 77706</span></li><li>5580 Hwy 105<span>Beaumont, TX 77708</span></li><li>6380 Phelan Blvd<span>Beaumont, TX 77706</span></li><li>910 S Major Dr<span>Beaumont, TX 77707</span></li><li>755 Texas Ave<span>Bridge City, TX 77611</span></li><li>4500 Twin City Hwy<span>Groves, TX 77619</span></li><li>1265 S Wheeler<span>Jasper, TX 75951</span></li><li>103 N Main<span>Lumberton, TX 77657</span></li><li>3728 Nederland<span>Nederland, TX 77627</span></li><li>1710 16th St<span>Orange, TX 77630</span></li><li>2311 Hwy 62<span>Orange, TX 77630</span></li><li>8435 Memorial Blvd<span>Port Arthur, TX 77640</span></li><li>610 Hwy 96 South<span>Silsbee, TX 77656</span></li><li>765 N Main St<span>Vidor, TX 77662</span></li><li>1100 S Magnolia<span>Woodville, TX 75979</span></li></ul></article>
+<article class="mcard has-logo"><div class="mcard-h"><div class="mcard-logo"><img src="papa-johns.png" alt="Papa John&#x27;s logo" loading="lazy"></div><div><h3>Papa John&#x27;s</h3><div class="mcard-sub">Food & Dining · 1 location</div></div></div><ul><li>209 S Main St<span>Lumberton, TX 77657</span></li></ul></article>
+<article class="mcard"><div class="mcard-h"><div class="mcard-ic">🍔</div><div><h3>Potbelly</h3><div class="mcard-sub">Food & Dining · 1 location</div></div></div><ul><li>6456 Phelan Blvd<span>Beaumont, TX 77706</span></li></ul></article>
+<article class="mcard has-logo"><div class="mcard-h"><div class="mcard-logo"><img src="qdoba.png" alt="QDOBA logo" loading="lazy"></div><div><h3>QDOBA</h3><div class="mcard-sub">Food & Dining · 3 locations</div></div></div><ul><li>6466 Phelan Blvd<span>Beaumont, TX 77706</span></li><li>7405 FM 1960 Road E #210<span>Humble, TX 77346</span></li><li>8450 Memorial Dr #300<span>Port Arthur, TX 77640</span></li></ul></article>
+<article class="mcard has-logo"><div class="mcard-h"><div class="mcard-logo"><img src="salata.png" alt="Salata logo" loading="lazy"></div><div><h3>Salata</h3><div class="mcard-sub">Food & Dining · 1 location</div></div></div><ul><li>4215 Dowlen Rd Suite B<span>Beaumont, TX 77706</span></li></ul></article>
+<article class="mcard has-logo"><div class="mcard-h"><div class="mcard-logo"><img src="smoothie-king.png" alt="Smoothie King logo" loading="lazy"></div><div><h3>Smoothie King</h3><div class="mcard-sub">Food & Dining · See card for locations</div></div></div><p class="mcard-note">Honored at participating Golden Triangle locations. See your SmartCard for details.</p><ul></ul></article>
+<article class="mcard has-logo"><div class="mcard-h"><div class="mcard-logo"><img src="sonic.png" alt="Sonic logo" loading="lazy"></div><div><h3>Sonic</h3><div class="mcard-sub">Food & Dining · 11 locations</div></div></div><ul><li>7360 N Garth<span>Baytown, TX 77521</span></li><li>3110 S MLK Dr<span>Beaumont, TX 77705</span></li><li>7365 Hwy 105<span>Beaumont, TX 77713</span></li><li>1300 S Pine St<span>Kountze, TX 77625</span></li><li>106 N Main St<span>Lumberton, TX 77657</span></li><li>135 North LHS Dr<span>Lumberton, TX 77657</span></li><li>11786 Hwy 62 N<span>Mauriceville, TX 77632</span></li><li>11003 Eagle Dr<span>Mont Belvieu, TX 77523</span></li><li>860 Hwy 96 S<span>Silsbee, TX 77656</span></li><li>370 Hwy 105 East<span>Sour Lake, TX 77659</span></li><li>1024 Hwy 124<span>Winnie, TX 77665</span></li></ul></article>
+<article class="mcard has-logo"><div class="mcard-h"><div class="mcard-logo"><img src="take-5.png" alt="Take 5 Oil Change logo" loading="lazy"></div><div><h3>Take 5 Oil Change</h3><div class="mcard-sub">Auto Care · 3 locations</div></div></div><ul><li>6025 Folsom Dr<span>Beaumont, TX 77706</span></li><li>123 N LHS Dr<span>Lumberton, TX 77657</span></li><li>4660 E FM 365 #365<span>Port Arthur, TX 77624</span></li></ul></article>
+<article class="mcard has-logo"><div class="mcard-h"><div class="mcard-logo"><img src="tia-juanitas.png" alt="Tia Juanita&#x27;s logo" loading="lazy"></div><div><h3>Tia Juanita&#x27;s</h3><div class="mcard-sub">Food & Dining · 13 locations</div></div></div><ul><li>1900 E Tyler St<span>Athens, TX 75751</span></li><li>5555 Calder Ave<span>Beaumont, TX 77706</span></li><li>2275 TX-87 Unit 15<span>Crystal Beach, TX 77650</span></li><li>405 US Hwy 79 N<span>Henderson, TX 75652</span></li><li>100 SouthPoint Loop<span>Livingston, TX 77351</span></li><li>1501 E Marshall Ave<span>Longview, TX 75601</span></li><li>3102 S John Redditt Dr<span>Lufkin, TX 75904</span></li><li>322 S Main St<span>Lumberton, TX 77657</span></li><li>2900 W Sunset Dr<span>Orange, TX 77630</span></li><li>7500 N Twin City Hwy<span>Port Arthur, TX 77642</span></li><li>7011 S Broadway Ave<span>Tyler, TX 75703</span></li><li>4671 S Jack Kultgen Expy<span>Waco, TX 76706</span></li><li>244 Spur 5<span>Winnie, TX 77665</span></li></ul></article>
+<article class="mcard has-logo"><div class="mcard-h"><div class="mcard-logo dark"><img src="tonys-bbq.png" alt="Tony&#x27;s BBQ &amp; Steakhouse logo" loading="lazy"></div><div><h3>Tony&#x27;s BBQ &amp; Steakhouse</h3><div class="mcard-sub">Food & Dining · 2 locations</div></div></div><ul><li>3375 Calder Ave<span>Beaumont, TX 77706</span></li><li>5025 Eastex Fwy<span>Beaumont, TX 77706</span></li></ul></article>
+<article class="mcard has-logo"><div class="mcard-h"><div class="mcard-logo"><img src="wienerschnitzel.png" alt="Wienerschnitzel logo" loading="lazy"></div><div><h3>Wienerschnitzel</h3><div class="mcard-sub">Food & Dining · 1 location</div></div></div><ul><li>6050 Folsom Dr<span>Beaumont, TX 77706</span></li></ul></article>
+</div>
+    <div class="sc-empty" id="sc-empty" hidden><strong>No matches found</strong>Try a different name, city or ZIP code, or clear your filters.</div>
+    <p class="sc-note">Participating merchants and locations may change. See your SmartCard for current offers and details.</p>
+    <p class="join-cta">Own a local business? <a href="smartcard-get-added.html">Get added to the SmartCard →</a></p>
+  </div>
+</section>
+
+<div class="cta-band">
+  <div class="wrap">
+    <h2>Sell SmartCards for your group</h2>
+    <p>Supporters save at local favorites all year, and your school or team raises money. Let's get your SmartCard fundraiser started.</p>
+    <div class="hero-ctas" style="justify-content:center">
+      <a href="index.html#contact" class="btn btn-dark">Start Your Fundraiser →</a>
+      <a href="tel:4097901024" class="btn btn-outline-dark">Call 409-790-1024</a>
+    </div>
+  </div>
+</div>
+
+</main>
+
+
+<footer>
+  <div class="wrap">
+    <div class="foot">
+      <div>
+        <a href="index.html" class="logo logo-badge"><img src="logo.png" alt="Gallier Fundraising, Est. 1995" width="520" height="347"></a>
+        <p>Fundraising made simple for Texas schools and groups. Locally owned and operated in Beaumont since 1995.</p>
+      </div>
+      <div>
+        <h4>Products</h4>
+        <ul>
+          <li><a href="index.html#christmas-store">Christmas Store</a></li>
+          <li><a href="smartcard-fundraiser.html">SmartCard Fundraiser</a></li>
+          <li><a href="smartcard-locations.html">SmartCard Locations</a></li>
+          <li><a href="smartcard-get-added.html">Get Added to the SmartCard</a></li>
+          <li><a href="index.html#chocolate">World's Finest Chocolate</a></li>
+          <li><a href="index.html#products">Popcorn &amp; More</a></li>
+          <li><a href="online-fundraising.html">MoneyDolly Online Fundraising</a></li>
+        </ul>
+      </div>
+      <div>
+        <h4>Contact</h4>
+        <ul>
+          <li><a href="tel:4097901024">409-790-1024</a></li>
+          <li><a href="mailto:sales@gallierfundraising.com">sales@gallierfundraising.com</a></li>
+          <li>Beaumont, TX</li>
+        </ul>
+      </div>
+    </div>
+    <div class="copy">
+      <span>© <span id="yr">2026</span> Gallier Fundraising. All rights reserved.</span>
+      <span>Serving SETX, Lufkin, Tyler &amp; Nacogdoches</span>
+    </div>
+  </div>
+</footer>
+
+<script src="merchants.js"></script>
+<script src="app.js"></script>
+</body>
+</html>
